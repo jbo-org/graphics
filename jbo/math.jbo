@@ -1,6 +1,6 @@
-# jbogl.math — Portable 2D/3D math structs and operators in JBO.
+# graphics.math — Portable 2D/3D math structs and operators in JBO.
 
-girzu .jbogl .math.
+girzu .graphics .math.
 
 stura .vec2
     ckaji .x klesi du f32.

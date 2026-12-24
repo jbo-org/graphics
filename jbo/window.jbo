@@ -1,4 +1,4 @@
-girzu .jbogl .window.
+girzu .graphics .window.
 cpacu_sorcu glfw "libglfw.so.3".
 bartu_fancu glfw glfwInit -> i32.
 bartu_fancu glfw glfwTerminate -> void.

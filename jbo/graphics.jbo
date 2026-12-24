@@ -1,8 +1,8 @@
-# jbogl — Pure JBO Cross-Platform OpenGL Interface (Zero C Files)
+# The JBO Graphics Interface — Pure JBO Cross-Platform OpenGL Interface (Zero C Files)
 # Common programmable subset across Desktop (OpenGL 3.3 Core),
 # Browser (WebGL 1.0 / GLSL ES 1.00), and Android / Linux (OpenGL ES 2.0).
 
-girzu .jbogl.
+girzu .graphics.
 
 # Error codes
 JBOGL_OK = 0.
@@ -121,8 +121,8 @@ stura .viewport .rect
     ckaji .height klesi du i32.
 fanmo stura.
 
-# Direct system OpenGL bindings via jbocc FFI (zero C wrappers in jbogl).
-# On Emscripten/WebGL, jbocc resolves "gl" to the built-in WebGL shim (ticket 0014).
+# Direct system OpenGL bindings via compiler FFI (zero C wrappers in graphics).
+# On Emscripten/WebGL, compiler resolves "gl" to the built-in WebGL shim (ticket 0014).
 cpacu_sorcu gl "libGL.so.1".
 
 bartu_fancu gl glGetError -> u32.

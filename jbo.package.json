@@ -1,14 +1,14 @@
 {
-  "name": "jbogl",
+  "name": "graphics",
   "author": "sam@samuel-meyers.com",
   "version": "0.0.1",
-  "description": "100% pure JBO cross-platform OpenGL interface (Desktop GL 3.3 Core / GLES 2.0 / WebGL 1.0)",
+  "description": "The JBO Graphics Interface: 100% pure JBO cross-platform OpenGL interface (Desktop GL 3.3 Core / GLES 2.0 / WebGL 1.0)",
   "outputs": [
     {
-      "name": "jbogl",
+      "name": "graphics",
       "type": "library",
       "sources": [
-        "jbo/jbogl.jbo",
+        "jbo/graphics.jbo",
         "jbo/gl.jbo",
         "jbo/window.jbo",
         "jbo/input.jbo",

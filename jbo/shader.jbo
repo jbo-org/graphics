@@ -1,9 +1,9 @@
-girzu .jbogl .shader.
-pilno .jbogl.
+girzu .graphics .shader.
+pilno .graphics.
 
 fancu .compile(kind, text) u32 gasnu
     shader = glCreateShader(kind).
-    .jbogl .shader .source(shader, text).
+    .graphics .shader .source(shader, text).
     glCompileShader(shader).
     xruti shader.
 fanmo fancu.

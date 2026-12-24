@@ -1,6 +1,6 @@
-sarcu_girzu github.com/SamSoupSauce/jbogl.
-sarcu_girzu github.com/SamSoupSauce/jbogl assets.
-pilno .jbogl .window.
+sarcu_girzu github.com/jbo-org/graphics.
+sarcu_girzu github.com/jbo-org/graphics assets.
+pilno .graphics .window.
 ready = glfwInit().
 ganai ready gi
     win = .open .es(960, 600, "Paint | Drag the circle, right click to change its radius").
@@ -11,15 +11,15 @@ ganai ready gi
         height = ffi_alloc(4).
         mx = ffi_alloc(8).
         my = ffi_alloc(8).
-        surface = .jbogl .image .surface(960,600).
+        surface = .graphics .image .surface(960,600).
         cr = cairo_create(surface).
-        batch = .jbogl .buffer .create().
+        batch = .graphics .buffer .create().
         quad = ffi_alloc(96).
-        .jbogl .draw .sprite(quad,0,0,0,960,600,0,0,1,1).
-        .jbogl .buffer .upload(batch,96,quad,35044).
+        .graphics .draw .sprite(quad,0,0,0,960,600,0,0,1,1).
+        .graphics .buffer .upload(batch,96,quad,35044).
         ffi_free(quad).
-        prog = .jbogl .draw .surface().
-        tex = .jbogl .texture .create(960,600,null).
+        prog = .graphics .draw .surface().
+        tex = .graphics .texture .create(960,600,null).
         cx = 480.
         cy = 300.
         radius = 85.
@@ -50,16 +50,16 @@ ganai ready gi
             fanmo ganai.
             cairo_set_source_rgba(cr,0.2,0.9,0.7,1).
             cairo_fill(cr).
-            .jbogl .texture .update(tex,0,0,960,600,.jbogl .image .pixels(surface)).
+            .graphics .texture .update(tex,0,0,960,600,.graphics .image .pixels(surface)).
             glEnable(3042).
             glBlendFunc(1,771).
-            .jbogl .draw .flush(prog,batch,tex,960,600,1).
+            .graphics .draw .flush(prog,batch,tex,960,600,1).
             glDisable(3042).
             glfwSetWindowShouldClose(win, glfwGetKey(win, 256)).
             .present(win).
         fanmo cabna.
-        .jbogl .buffer .destroy(batch).
-        .jbogl .texture .destroy(tex).
+        .graphics .buffer .destroy(batch).
+        .graphics .texture .destroy(tex).
         glDeleteProgram(prog).
         cairo_destroy(cr).
         cairo_surface_destroy(surface).

@@ -1,6 +1,6 @@
 # Cairo surfaces use premultiplied native ARGB32. On little-endian Linux,
 # sample the GL upload with .bgra and blend ONE, ONE_MINUS_SRC_ALPHA.
-girzu .jbogl .image.
+girzu .graphics .image.
 cpacu_sorcu cairo "libcairo.so.2".
 bartu_fancu cairo cairo_image_surface_create i32 i32 i32 -> ptr.
 bartu_fancu cairo cairo_image_surface_create_from_png str -> ptr.

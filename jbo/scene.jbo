@@ -1,9 +1,9 @@
-# jbogl.scene — High-level Window, Shader, Geometry, and Camera structs & methods in JBO.
+# graphics.scene — High-level Window, Shader, Geometry, and Camera structs & methods in JBO.
 
-girzu .jbogl .scene.
+girzu .graphics .scene.
 
-pilno .jbogl.
-pilno .jbogl .math.
+pilno .graphics.
+pilno .graphics .math.
 
 # Window abstraction (backed by GLFW3 on desktop)
 stura .window
@@ -61,7 +61,7 @@ stura .geometry
 fanmo stura.
 
 fancu .geometry .create() u32 gasnu
-    xruti .jbogl .buffer .create().
+    xruti .graphics .buffer .create().
 fanmo fancu.
 
 fancu .geometry .bind(buf) noda gasnu
@@ -73,7 +73,7 @@ fancu .geometry .draw(mode, count) noda gasnu
 fanmo fancu.
 
 fancu .geometry .destroy(buf) noda gasnu
-    .jbogl .buffer .destroy(buf).
+    .graphics .buffer .destroy(buf).
 fanmo fancu.
 
 # Camera abstraction (position, target, up, projection params)

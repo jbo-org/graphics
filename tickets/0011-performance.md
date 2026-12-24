@@ -1,6 +1,6 @@
 # Qualify Linux, EGL and WebGL
 
-Phase 11 of the jbogl 1.0 plan, paired with jbocc ticket 0025 (performance).
+Phase 11 of the graphics 1.0 plan, paired with compiler ticket 0025 (performance).
 
 Keep the library pure JBO. Cover the public API with a standalone example, reference documentation and a regression test.
 

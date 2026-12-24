@@ -1,4 +1,4 @@
-girzu .jbogl .texture.
+girzu .graphics .texture.
 
 # RGBA8 tightly packed. Null pixels allocate storage for a render target.
 fancu .create(w, h, pixels) u32 gasnu

@@ -1,5 +1,5 @@
-sarcu_girzu github.com/SamSoupSauce/jbogl.
-pilno .jbogl .window.
+sarcu_girzu github.com/jbo-org/graphics.
+pilno .graphics .window.
 ready = glfwInit().
 ganai ready gi
     win = .open .es(960, 600, "2048 sprites | One draw call").
@@ -10,20 +10,20 @@ ganai ready gi
         height = ffi_alloc(4).
         mx = ffi_alloc(8).
         my = ffi_alloc(8).
-        batch = .jbogl .buffer .create().
+        batch = .graphics .buffer .create().
         quads = ffi_alloc(196608).
         ro row = 0; row < 32; row += 1 gasnu
             ro col = 0; col < 64; col += 1 gasnu
-                .jbogl .draw .sprite(quads,row*64+col,col*15,row*18,12,12,0,0,1,1).
+                .graphics .draw .sprite(quads,row*64+col,col*15,row*18,12,12,0,0,1,1).
             fanmo ro.
         fanmo ro.
-        .jbogl .buffer .upload(batch,196608,quads,35044).
+        .graphics .buffer .upload(batch,196608,quads,35044).
         ffi_free(quads).
-        prog = .jbogl .draw .animated().
+        prog = .graphics .draw .animated().
         clockloc = glGetUniformLocation(prog,"clock").
         pixel = ffi_alloc(4).
         a = ffi_write_i32(pixel,0,-3572641).
-        tex = .jbogl .texture .create(1,1,pixel).
+        tex = .graphics .texture .create(1,1,pixel).
         ffi_free(pixel).
         cabna glfwWindowShouldClose(win) == 0 gasnu
             .resize .viewport(win, width, height).
@@ -35,12 +35,12 @@ ganai ready gi
             glClear(16640).
             glUseProgram(prog).
             glUniform1f(clockloc,t).
-            .jbogl .draw .flush(prog,batch,tex,960,600,2048).
+            .graphics .draw .flush(prog,batch,tex,960,600,2048).
             glfwSetWindowShouldClose(win, glfwGetKey(win, 256)).
             .present(win).
         fanmo cabna.
-        .jbogl .buffer .destroy(batch).
-        .jbogl .texture .destroy(tex).
+        .graphics .buffer .destroy(batch).
+        .graphics .texture .destroy(tex).
         glDeleteProgram(prog).
         ffi_free(mx).
         ffi_free(my).

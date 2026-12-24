@@ -1,6 +1,6 @@
-sarcu_girzu github.com/SamSoupSauce/jbogl.
-sarcu_girzu github.com/SamSoupSauce/jbogl assets.
-pilno .jbogl .window.
+sarcu_girzu github.com/jbo-org/graphics.
+sarcu_girzu github.com/jbo-org/graphics assets.
+pilno .graphics .window.
 ready = glfwInit().
 ganai ready gi
     win = .open .es(960, 600, "Mixed Rendering").
@@ -12,40 +12,40 @@ ganai ready gi
         mx = ffi_alloc(8).
         my = ffi_alloc(8).
         geometry = ffi_alloc(1152).
-        .jbogl .mesh .cube(geometry).
-        cube = .jbogl .buffer .create().
-        .jbogl .buffer .upload(cube,1152,geometry,35044).
+        .graphics .mesh .cube(geometry).
+        cube = .graphics .buffer .create().
+        .graphics .buffer .upload(cube,1152,geometry,35044).
         ffi_free(geometry).
         projection = ffi_alloc(64).
         view = ffi_alloc(64).
-        .jbogl .camera .perspective(projection,2,1.6,0.1,100).
-        mesh = .jbogl .mesh .program().
+        .graphics .camera .perspective(projection,2,1.6,0.1,100).
+        mesh = .graphics .mesh .program().
         pattern = ffi_alloc(16).
         a = ffi_write_i32(pattern,0,-11158517).
         a = ffi_write_i32(pattern,4,-344551).
         a = ffi_write_i32(pattern,8,-344551).
         a = ffi_write_i32(pattern,12,-11158517).
-        tiles = .jbogl .texture .create(2,2,pattern).
+        tiles = .graphics .texture .create(2,2,pattern).
         ffi_free(pattern).
         glTexParameteri(3553,10240,9728).
-        surface = .jbogl .image .surface(960,600).
+        surface = .graphics .image .surface(960,600).
         cr = cairo_create(surface).
-        batch = .jbogl .buffer .create().
+        batch = .graphics .buffer .create().
         quad = ffi_alloc(96).
-        .jbogl .draw .sprite(quad,0,0,0,960,600,0,0,1,1).
-        .jbogl .buffer .upload(batch,96,quad,35044).
+        .graphics .draw .sprite(quad,0,0,0,960,600,0,0,1,1).
+        .graphics .buffer .upload(batch,96,quad,35044).
         ffi_free(quad).
-        prog = .jbogl .draw .surface().
-        tex = .jbogl .texture .create(960,600,null).
-        run = .jbogl .font .layout(cr,"Sans Bold 24","JBO    /    3D viewport",860).
+        prog = .graphics .draw .surface().
+        tex = .graphics .texture .create(960,600,null).
+        run = .graphics .font .layout(cr,"Sans Bold 24","JBO    /    3D viewport",860).
         cairo_set_source_rgba(cr,0.85,0.96,1,1).
-        .jbogl .font .draw(cr,run,40,34).
+        .graphics .font .draw(cr,run,40,34).
         g_object_unref(run).
-        run = .jbogl .font .layout(cr,"Sans 16","Move the pointer to orbit    •    Esc to exit",860).
+        run = .graphics .font .layout(cr,"Sans 16","Move the pointer to orbit    •    Esc to exit",860).
         cairo_set_source_rgba(cr,0.85,0.96,1,1).
-        .jbogl .font .draw(cr,run,40,540).
+        .graphics .font .draw(cr,run,40,540).
         g_object_unref(run).
-        .jbogl .texture .update(tex,0,0,960,600,.jbogl .image .pixels(surface)).
+        .graphics .texture .update(tex,0,0,960,600,.graphics .image .pixels(surface)).
         cabna glfwWindowShouldClose(win) == 0 gasnu
             .resize .viewport(win, width, height).
             glfwGetCursorPos(win, mx, my).
@@ -54,22 +54,22 @@ ganai ready gi
             t = glfwGetTime().
             glClearColor(0.025, 0.045, 0.09, 1).
             glClear(16640).
-            .jbogl .camera .translate(view,0,(y-300)/400,-5).
-            .jbogl .mesh .draw(mesh,cube,tiles,projection,view,t*0.4+x/160,36).
+            .graphics .camera .translate(view,0,(y-300)/400,-5).
+            .graphics .mesh .draw(mesh,cube,tiles,projection,view,t*0.4+x/160,36).
             glEnable(3042).
             glBlendFunc(1,771).
-            .jbogl .draw .flush(prog,batch,tex,960,600,1).
+            .graphics .draw .flush(prog,batch,tex,960,600,1).
             glDisable(3042).
             glfwSetWindowShouldClose(win, glfwGetKey(win, 256)).
             .present(win).
         fanmo cabna.
-        .jbogl .buffer .destroy(cube).
-        .jbogl .texture .destroy(tiles).
+        .graphics .buffer .destroy(cube).
+        .graphics .texture .destroy(tiles).
         glDeleteProgram(mesh).
         ffi_free(projection).
         ffi_free(view).
-        .jbogl .buffer .destroy(batch).
-        .jbogl .texture .destroy(tex).
+        .graphics .buffer .destroy(batch).
+        .graphics .texture .destroy(tex).
         glDeleteProgram(prog).
         cairo_destroy(cr).
         cairo_surface_destroy(surface).

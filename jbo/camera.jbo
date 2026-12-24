@@ -1,4 +1,4 @@
-girzu .jbogl .camera.
+girzu .graphics .camera.
 
 fancu .perspective(matrix, focal, aspect, near, far) noda gasnu
     ffi_write_f32(matrix, 0, focal / aspect).

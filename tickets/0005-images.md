@@ -1,6 +1,6 @@
 # Support portable binary assets
 
-Phase 5 of the jbogl 1.0 plan, paired with jbocc ticket 0019 (images).
+Phase 5 of the graphics 1.0 plan, paired with compiler ticket 0019 (images).
 
 Keep the library pure JBO. Cover the public API with a standalone example, reference documentation and a regression test.
 

@@ -5,13 +5,12 @@ GLFW 3, Mesa GL dispatch and EGL. The optional assets output uses Cairo,
 PangoCairo, GObject and librsvg. Install the runtime libraries for the
 outputs you import. All graphics code in this checkout is JBO.
 
-From this checkout, with the two repositories side by side, run
+From this checkout, with the `jbo` compiler on `PATH`, run
 
 ```sh
-export JBOCC="$(realpath ../jbocc/build/jbocc)"
 export JBO_PACKAGE_PATH="$(realpath ..)"
-(cd examples/hello && "$JBOCC" run hello)
-(cd examples/svg && "$JBOCC" --run main.jbo)
+(cd examples/hello && jbo run hello)
+(cd examples/svg && jbo --run main.jbo)
 python3 tests/check.py
 python3 tests/benchmark.py
 ```
@@ -39,18 +38,18 @@ bind a VAO and supply compatible GLSL 330 shaders.
 ## Imports and ownership
 
 ```jbo
-sarcu_girzu github.com/SamSoupSauce/jbogl.
-pilno .jbogl .window.
+sarcu_girzu github.com/jbo-org/graphics.
+pilno .graphics .window.
 ```
 
-Add `sarcu_girzu github.com/SamSoupSauce/jbogl assets.` for Linux typography,
-PNG and SVG or `sarcu_girzu github.com/SamSoupSauce/jbogl desktop.` for
+Add `sarcu_girzu github.com/jbo-org/graphics assets.` for Linux typography,
+PNG and SVG or `sarcu_girzu github.com/jbo-org/graphics desktop.` for
 native monitor, cursor, clipboard, joystick and VAO bindings. The latter
 requires the main import. Use the names in the JBO source directly for
 low-level GL and GLFW calls. The compiler documentation describes the
 32-byte event layout and import search path.
 
-| Public API under .jbogl | Contract |
+| Public API under .graphics | Contract |
 |---|---|
 | .window .open(w,h,title), .window .open .es(w,h,title) | Call glfwInit first, check the returned pointer, make it current, then destroy it before glfwTerminate |
 | .window .resize .viewport(win,w,h), .window .present(win) | Supply two four-byte output buffers. Present swaps and polls |
@@ -97,7 +96,7 @@ run the following in the compiler checkout and open the generated
 
 ```sh
 bash scripts/build_wasm.sh build-web
-python3 tests/web-graphics.py build-web ../jbogl
+python3 tests/web-graphics.py build-web ../graphics
 ```
 
 The browser test mounts package files in memory and checks the same

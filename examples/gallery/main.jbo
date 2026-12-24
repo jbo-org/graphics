@@ -1,5 +1,5 @@
-sarcu_girzu github.com/SamSoupSauce/jbogl.
-pilno .jbogl .window.
+sarcu_girzu github.com/jbo-org/graphics.
+pilno .graphics .window.
 ready = glfwInit().
 ganai ready gi
     win = .open .es(960, 600, "3D Gallery | Move the mouse").
@@ -11,20 +11,20 @@ ganai ready gi
         mx = ffi_alloc(8).
         my = ffi_alloc(8).
         geometry = ffi_alloc(1152).
-        .jbogl .mesh .cube(geometry).
-        cube = .jbogl .buffer .create().
-        .jbogl .buffer .upload(cube,1152,geometry,35044).
+        .graphics .mesh .cube(geometry).
+        cube = .graphics .buffer .create().
+        .graphics .buffer .upload(cube,1152,geometry,35044).
         ffi_free(geometry).
         projection = ffi_alloc(64).
         view = ffi_alloc(64).
-        .jbogl .camera .perspective(projection,2,1.6,0.1,100).
-        mesh = .jbogl .mesh .program().
+        .graphics .camera .perspective(projection,2,1.6,0.1,100).
+        mesh = .graphics .mesh .program().
         pattern = ffi_alloc(16).
         a = ffi_write_i32(pattern,0,-11158517).
         a = ffi_write_i32(pattern,4,-344551).
         a = ffi_write_i32(pattern,8,-344551).
         a = ffi_write_i32(pattern,12,-11158517).
-        tiles = .jbogl .texture .create(2,2,pattern).
+        tiles = .graphics .texture .create(2,2,pattern).
         ffi_free(pattern).
         glTexParameteri(3553,10240,9728).
         cabna glfwWindowShouldClose(win) == 0 gasnu
@@ -35,13 +35,13 @@ ganai ready gi
             t = glfwGetTime().
             glClearColor(0.025, 0.045, 0.09, 1).
             glClear(16640).
-            .jbogl .camera .translate(view,0,(y-300)/400,-5).
-            .jbogl .mesh .draw(mesh,cube,tiles,projection,view,t*0.4+x/160,36).
+            .graphics .camera .translate(view,0,(y-300)/400,-5).
+            .graphics .mesh .draw(mesh,cube,tiles,projection,view,t*0.4+x/160,36).
             glfwSetWindowShouldClose(win, glfwGetKey(win, 256)).
             .present(win).
         fanmo cabna.
-        .jbogl .buffer .destroy(cube).
-        .jbogl .texture .destroy(tiles).
+        .graphics .buffer .destroy(cube).
+        .graphics .texture .destroy(tiles).
         glDeleteProgram(mesh).
         ffi_free(projection).
         ffi_free(view).

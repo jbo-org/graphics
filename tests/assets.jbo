@@ -1,12 +1,12 @@
-require github.com/SamSoupSauce/jbogl assets.
-surface = .jbogl .image .surface(480, 320).
+require github.com/jbo-org/graphics assets.
+surface = .graphics .image .surface(480, 320).
 cr = cairo_create(surface).
-doc = .jbogl .svg .load("examples/svg/art.svg").
-rect = .jbogl .svg .viewport(0,0,480,240).
+doc = .graphics .svg .load("examples/svg/art.svg").
+rect = .graphics .svg .viewport(0,0,480,240).
 rsvg_handle_render_document(doc, cr, rect, null).
-label = .jbogl .font .layout(cr, "Sans Bold 22", "Hello  مرحبا  שלום  Γεια", 460).
+label = .graphics .font .layout(cr, "Sans Bold 22", "Hello  مرحبا  שלום  Γεια", 460).
 cairo_set_source_rgba(cr, 1, 0.5, 0, 1).
-.jbogl .font .draw(cr, label, 10, 250).
+.graphics .font .draw(cr, label, 10, 250).
 pango_layout_get_baseline(label) > 0.
 cairo_surface_write_to_png(surface, "roundtrip.png").
 copy = cairo_image_surface_create_from_png("roundtrip.png").

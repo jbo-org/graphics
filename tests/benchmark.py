@@ -1,10 +1,12 @@
 """Measure the resident sprite workload in a surfaceless 1080p EGL target."""
 from pathlib import Path
 import os
+import shutil
+import sys
 import subprocess
 
 root = Path(__file__).resolve().parents[1]
-compiler = Path(os.getenv("JBOCC", root.parent / "jbocc/build/jbocc")).resolve()
+compiler = shutil.which("jbo") or sys.exit("the jbo compiler command must be on PATH")
 egl = (root / "tests/egl.jbo").read_text().split("glViewport(")[0]
 sprites = (root / "examples/sprites/main.jbo").read_text()
 setup = sprites[sprites.index("        batch ="):sprites.index("        cabna glfwWindow")]
@@ -17,14 +19,14 @@ glGetString(7938).
 glViewport(0,0,1920,1080).
 timer = ffi_alloc(16).
 glUseProgram(prog).
-.jbogl .draw .flush(prog,batch,tex,960,600,2048).
+.graphics .draw .flush(prog,batch,tex,960,600,2048).
 glFinish().
 ok = clock_gettime(1,timer).
 start = ffi_read_i32(timer,0) + ffi_read_i32(timer,8)/1000000000.
 ro frame = 0; frame < 120; frame += 1 gasnu
     glClear(16384).
     glUniform1f(clockloc,frame/60).
-    .jbogl .draw .flush(prog,batch,tex,960,600,2048).
+    .graphics .draw .flush(prog,batch,tex,960,600,2048).
 fanmo ro.
 glFinish().
 ok = clock_gettime(1,timer).
@@ -32,10 +34,10 @@ endtime = ffi_read_i32(timer,0) + ffi_read_i32(timer,8)/1000000000.
 120 / (endtime - start).
 glGetError().
 ffi_free(timer).
-.jbogl .buffer .destroy(batch).
-.jbogl .texture .destroy(tex).
-.jbogl .render .destroy(fb).
-.jbogl .texture .destroy(target_texture).
+.graphics .buffer .destroy(batch).
+.graphics .texture .destroy(tex).
+.graphics .render .destroy(fb).
+.graphics .texture .destroy(target_texture).
 ffi_free(attributes).
 ffi_free(config).
 ffi_free(num).

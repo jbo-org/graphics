@@ -1,4 +1,4 @@
-girzu .jbogl .buffer.
+girzu .graphics .buffer.
 
 fancu .upload(id, size, data, usage) noda gasnu
     glBindBuffer(34962, id).

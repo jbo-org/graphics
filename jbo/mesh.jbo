@@ -1,4 +1,4 @@
-girzu .jbogl .mesh.
+girzu .graphics .mesh.
 
 # Interleaved position, outward unit normal and UV in 32 bytes.
 fancu .vertex(data, i, x, y, z, nx, ny, nz, u, v) noda gasnu
@@ -14,48 +14,48 @@ fancu .vertex(data, i, x, y, z, nx, ny, nz, u, v) noda gasnu
 fanmo fancu.
 
 fancu .cube(data) noda gasnu
-    .jbogl .mesh .vertex(data, 0, -1, -1, 1, 0, 0, 1, 0, 0).
-    .jbogl .mesh .vertex(data, 1, 1, -1, 1, 0, 0, 1, 1, 0).
-    .jbogl .mesh .vertex(data, 2, 1, 1, 1, 0, 0, 1, 1, 1).
-    .jbogl .mesh .vertex(data, 3, -1, -1, 1, 0, 0, 1, 0, 0).
-    .jbogl .mesh .vertex(data, 4, 1, 1, 1, 0, 0, 1, 1, 1).
-    .jbogl .mesh .vertex(data, 5, -1, 1, 1, 0, 0, 1, 0, 1).
-    .jbogl .mesh .vertex(data, 6, 1, -1, -1, 0, 0, -1, 0, 0).
-    .jbogl .mesh .vertex(data, 7, -1, -1, -1, 0, 0, -1, 1, 0).
-    .jbogl .mesh .vertex(data, 8, -1, 1, -1, 0, 0, -1, 1, 1).
-    .jbogl .mesh .vertex(data, 9, 1, -1, -1, 0, 0, -1, 0, 0).
-    .jbogl .mesh .vertex(data, 10, -1, 1, -1, 0, 0, -1, 1, 1).
-    .jbogl .mesh .vertex(data, 11, 1, 1, -1, 0, 0, -1, 0, 1).
-    .jbogl .mesh .vertex(data, 12, 1, -1, 1, 1, 0, 0, 0, 0).
-    .jbogl .mesh .vertex(data, 13, 1, -1, -1, 1, 0, 0, 1, 0).
-    .jbogl .mesh .vertex(data, 14, 1, 1, -1, 1, 0, 0, 1, 1).
-    .jbogl .mesh .vertex(data, 15, 1, -1, 1, 1, 0, 0, 0, 0).
-    .jbogl .mesh .vertex(data, 16, 1, 1, -1, 1, 0, 0, 1, 1).
-    .jbogl .mesh .vertex(data, 17, 1, 1, 1, 1, 0, 0, 0, 1).
-    .jbogl .mesh .vertex(data, 18, -1, -1, -1, -1, 0, 0, 0, 0).
-    .jbogl .mesh .vertex(data, 19, -1, -1, 1, -1, 0, 0, 1, 0).
-    .jbogl .mesh .vertex(data, 20, -1, 1, 1, -1, 0, 0, 1, 1).
-    .jbogl .mesh .vertex(data, 21, -1, -1, -1, -1, 0, 0, 0, 0).
-    .jbogl .mesh .vertex(data, 22, -1, 1, 1, -1, 0, 0, 1, 1).
-    .jbogl .mesh .vertex(data, 23, -1, 1, -1, -1, 0, 0, 0, 1).
-    .jbogl .mesh .vertex(data, 24, -1, 1, 1, 0, 1, 0, 0, 0).
-    .jbogl .mesh .vertex(data, 25, 1, 1, 1, 0, 1, 0, 1, 0).
-    .jbogl .mesh .vertex(data, 26, 1, 1, -1, 0, 1, 0, 1, 1).
-    .jbogl .mesh .vertex(data, 27, -1, 1, 1, 0, 1, 0, 0, 0).
-    .jbogl .mesh .vertex(data, 28, 1, 1, -1, 0, 1, 0, 1, 1).
-    .jbogl .mesh .vertex(data, 29, -1, 1, -1, 0, 1, 0, 0, 1).
-    .jbogl .mesh .vertex(data, 30, -1, -1, -1, 0, -1, 0, 0, 0).
-    .jbogl .mesh .vertex(data, 31, 1, -1, -1, 0, -1, 0, 1, 0).
-    .jbogl .mesh .vertex(data, 32, 1, -1, 1, 0, -1, 0, 1, 1).
-    .jbogl .mesh .vertex(data, 33, -1, -1, -1, 0, -1, 0, 0, 0).
-    .jbogl .mesh .vertex(data, 34, 1, -1, 1, 0, -1, 0, 1, 1).
-    .jbogl .mesh .vertex(data, 35, -1, -1, 1, 0, -1, 0, 0, 1).
+    .graphics .mesh .vertex(data, 0, -1, -1, 1, 0, 0, 1, 0, 0).
+    .graphics .mesh .vertex(data, 1, 1, -1, 1, 0, 0, 1, 1, 0).
+    .graphics .mesh .vertex(data, 2, 1, 1, 1, 0, 0, 1, 1, 1).
+    .graphics .mesh .vertex(data, 3, -1, -1, 1, 0, 0, 1, 0, 0).
+    .graphics .mesh .vertex(data, 4, 1, 1, 1, 0, 0, 1, 1, 1).
+    .graphics .mesh .vertex(data, 5, -1, 1, 1, 0, 0, 1, 0, 1).
+    .graphics .mesh .vertex(data, 6, 1, -1, -1, 0, 0, -1, 0, 0).
+    .graphics .mesh .vertex(data, 7, -1, -1, -1, 0, 0, -1, 1, 0).
+    .graphics .mesh .vertex(data, 8, -1, 1, -1, 0, 0, -1, 1, 1).
+    .graphics .mesh .vertex(data, 9, 1, -1, -1, 0, 0, -1, 0, 0).
+    .graphics .mesh .vertex(data, 10, -1, 1, -1, 0, 0, -1, 1, 1).
+    .graphics .mesh .vertex(data, 11, 1, 1, -1, 0, 0, -1, 0, 1).
+    .graphics .mesh .vertex(data, 12, 1, -1, 1, 1, 0, 0, 0, 0).
+    .graphics .mesh .vertex(data, 13, 1, -1, -1, 1, 0, 0, 1, 0).
+    .graphics .mesh .vertex(data, 14, 1, 1, -1, 1, 0, 0, 1, 1).
+    .graphics .mesh .vertex(data, 15, 1, -1, 1, 1, 0, 0, 0, 0).
+    .graphics .mesh .vertex(data, 16, 1, 1, -1, 1, 0, 0, 1, 1).
+    .graphics .mesh .vertex(data, 17, 1, 1, 1, 1, 0, 0, 0, 1).
+    .graphics .mesh .vertex(data, 18, -1, -1, -1, -1, 0, 0, 0, 0).
+    .graphics .mesh .vertex(data, 19, -1, -1, 1, -1, 0, 0, 1, 0).
+    .graphics .mesh .vertex(data, 20, -1, 1, 1, -1, 0, 0, 1, 1).
+    .graphics .mesh .vertex(data, 21, -1, -1, -1, -1, 0, 0, 0, 0).
+    .graphics .mesh .vertex(data, 22, -1, 1, 1, -1, 0, 0, 1, 1).
+    .graphics .mesh .vertex(data, 23, -1, 1, -1, -1, 0, 0, 0, 1).
+    .graphics .mesh .vertex(data, 24, -1, 1, 1, 0, 1, 0, 0, 0).
+    .graphics .mesh .vertex(data, 25, 1, 1, 1, 0, 1, 0, 1, 0).
+    .graphics .mesh .vertex(data, 26, 1, 1, -1, 0, 1, 0, 1, 1).
+    .graphics .mesh .vertex(data, 27, -1, 1, 1, 0, 1, 0, 0, 0).
+    .graphics .mesh .vertex(data, 28, 1, 1, -1, 0, 1, 0, 1, 1).
+    .graphics .mesh .vertex(data, 29, -1, 1, -1, 0, 1, 0, 0, 1).
+    .graphics .mesh .vertex(data, 30, -1, -1, -1, 0, -1, 0, 0, 0).
+    .graphics .mesh .vertex(data, 31, 1, -1, -1, 0, -1, 0, 1, 0).
+    .graphics .mesh .vertex(data, 32, 1, -1, 1, 0, -1, 0, 1, 1).
+    .graphics .mesh .vertex(data, 33, -1, -1, -1, 0, -1, 0, 0, 0).
+    .graphics .mesh .vertex(data, 34, 1, -1, 1, 0, -1, 0, 1, 1).
+    .graphics .mesh .vertex(data, 35, -1, -1, 1, 0, -1, 0, 0, 1).
 fanmo fancu.
 
 fancu .program() u32 gasnu
-    vs = .jbogl .shader .compile(35633, "attribute vec3 pos, normal; attribute vec2 coords; uniform mat4 projection, view; uniform float angle; varying vec2 uv; varying float light; void main(){float c=cos(angle),s=sin(angle); mat3 rot=mat3(c,0.,s,0.,1.,0.,-s,0.,c); uv=coords; light=.22+.78*max(0.,dot(rot*normal,normalize(vec3(.6,.7,1.)))); gl_Position=projection*view*vec4(rot*pos,1.);}").
-    fs = .jbogl .shader .compile(35632, "#ifdef GL_ES\nprecision mediump float;\n#endif\nvarying vec2 uv; varying float light; uniform sampler2D image; void main(){gl_FragColor=vec4(texture2D(image,uv).rgb*light,1.);}").
-    xruti .jbogl .shader .link(vs, fs).
+    vs = .graphics .shader .compile(35633, "attribute vec3 pos, normal; attribute vec2 coords; uniform mat4 projection, view; uniform float angle; varying vec2 uv; varying float light; void main(){float c=cos(angle),s=sin(angle); mat3 rot=mat3(c,0.,s,0.,1.,0.,-s,0.,c); uv=coords; light=.22+.78*max(0.,dot(rot*normal,normalize(vec3(.6,.7,1.)))); gl_Position=projection*view*vec4(rot*pos,1.);}").
+    fs = .graphics .shader .compile(35632, "#ifdef GL_ES\nprecision mediump float;\n#endif\nvarying vec2 uv; varying float light; uniform sampler2D image; void main(){gl_FragColor=vec4(texture2D(image,uv).rgb*light,1.);}").
+    xruti .graphics .shader .link(vs, fs).
 fanmo fancu.
 
 fancu .draw(prog, vbo, tex, projection, view, angle, count) noda gasnu

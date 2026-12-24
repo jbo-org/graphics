@@ -1,4 +1,4 @@
-girzu .jbogl .font.
+girzu .graphics .font.
 cpacu_sorcu pango "libpango-1.0.so.0".
 cpacu_sorcu layout "libpangocairo-1.0.so.0".
 bartu_fancu layout pango_cairo_create_layout ptr -> ptr.

@@ -1,11 +1,11 @@
 # 100% Pure JBO Triangle App — GLFW3 + OpenGL 3.3 Core (Zero C Files)
-# Calls libglfw.so.3 and libGL.so.1 directly via jbocc FFI.
-# Requires jbocc ticket 0014 (ffi_write_str + built-in WebGL gl shim).
+# Calls libglfw.so.3 and libGL.so.1 directly via compiler FFI.
+# Requires compiler ticket 0014 (ffi_write_str + built-in WebGL gl shim).
 #
 # Run with:
-#   ../jbocc/build/jbocc --run examples/triangle/triangle.jbo
+#   jbo --run examples/triangle/triangle.jbo
 
-sarcu_girzu github.com/SamSoupSauce/jbogl.
+sarcu_girzu github.com/jbo-org/graphics.
 
 
 # GLFW3 bindings
@@ -20,7 +20,7 @@ bartu_fancu glfw glfwWindowShouldClose ptr -> i32.
 bartu_fancu glfw glfwSwapBuffers ptr -> void.
 bartu_fancu glfw glfwPollEvents -> void.
 
-# Direct OpenGL 3.3 Core bindings (zero libjbogl.so)
+# Direct OpenGL 3.3 Core bindings (zero libgraphics.so)
 bartu_fancu gl glViewport i32 i32 i32 i32 -> void.
 bartu_fancu gl glClearColor f32 f32 f32 f32 -> void.
 bartu_fancu gl glClear u32 -> void.
@@ -69,7 +69,7 @@ glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3).
 glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3).
 glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE).
 
-win = glfwCreateWindow(800, 600, "jbogl - 100% Pure JBO Triangle (Zero C)", null, null).
+win = glfwCreateWindow(800, 600, "graphics - 100% Pure JBO Triangle (Zero C)", null, null).
 glfwMakeContextCurrent(win).
 glfwSwapInterval(1).
 glViewport(0, 0, 800, 600).

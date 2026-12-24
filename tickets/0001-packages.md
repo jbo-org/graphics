@@ -1,6 +1,6 @@
 # Resolve external library sources and release runtime resources
 
-Phase 1 of the jbogl 1.0 plan, paired with jbocc ticket 0015 (packages).
+Phase 1 of the graphics 1.0 plan, paired with compiler ticket 0015 (packages).
 
 Keep the library pure JBO. Cover the public API with a standalone example, reference documentation and a regression test.
 

@@ -1,4 +1,4 @@
-sarcu_girzu github.com/SamSoupSauce/jbogl.
+sarcu_girzu github.com/jbo-org/graphics.
 cpacu_sorcu egl "libEGL.so.1".
 bartu_fancu egl eglGetDisplay ptr -> ptr.
 bartu_fancu egl eglInitialize ptr ptr ptr -> i32.
@@ -24,8 +24,8 @@ ffi_write_i32(attributes, 8, 12344).
 ctx = eglCreateContext(display, ffi_read_ptr(config,0), null, attributes).
 ok = eglMakeCurrent(display, null, null, ctx).
 ok.
-target_texture = .jbogl .texture .create(16, 16, null).
-fb = .jbogl .render .target(target_texture).
+target_texture = .graphics .texture .create(16, 16, null).
+fb = .graphics .render .target(target_texture).
 glCheckFramebufferStatus(36160).
 glViewport(0,0,16,16).
 glClearColor(0,0,0,1).
@@ -33,39 +33,39 @@ glClear(16384).
 pixels = ffi_alloc(1024).
 a = ffi_write_u8(pixels,0,255).
 a = ffi_write_u8(pixels,3,255).
-red = .jbogl .texture .create(1,1,pixels).
-prog = .jbogl .draw .program().
-.jbogl .program .link .ok(prog).
-vbo = .jbogl .buffer .create().
+red = .graphics .texture .create(1,1,pixels).
+prog = .graphics .draw .program().
+.graphics .program .link .ok(prog).
+vbo = .graphics .buffer .create().
 data = ffi_alloc(96).
-.jbogl .draw .sprite(data,0,0,0,8,8,0,0,1,1).
-.jbogl .buffer .upload(vbo,96,data,35044).
-.jbogl .draw .flush(prog,vbo,red,16,16,1).
-.jbogl .render .read(16,16,pixels).
+.graphics .draw .sprite(data,0,0,0,8,8,0,0,1,1).
+.graphics .buffer .upload(vbo,96,data,35044).
+.graphics .draw .flush(prog,vbo,red,16,16,1).
+.graphics .render .read(16,16,pixels).
 ffi_read_u8(pixels,0).
 ffi_read_u8(pixels,960).
 cube = ffi_alloc(1152).
-.jbogl .mesh .cube(cube).
-.jbogl .buffer .upload(vbo,1152,cube,35044).
+.graphics .mesh .cube(cube).
+.graphics .buffer .upload(vbo,1152,cube,35044).
 projection = ffi_alloc(64).
 view = ffi_alloc(64).
-.jbogl .camera .perspective(projection,2,1,0.1,100).
-.jbogl .camera .translate(view,0,0,-5).
-mesh = .jbogl .mesh .program().
-.jbogl .program .link .ok(mesh).
-.jbogl .mesh .draw(mesh,vbo,red,projection,view,0,36).
-.jbogl .render .read(16,16,pixels).
+.graphics .camera .perspective(projection,2,1,0.1,100).
+.graphics .camera .translate(view,0,0,-5).
+mesh = .graphics .mesh .program().
+.graphics .program .link .ok(mesh).
+.graphics .mesh .draw(mesh,vbo,red,projection,view,0,36).
+.graphics .render .read(16,16,pixels).
 ffi_read_u8(pixels,544) > 0.
 glDeleteProgram(mesh).
 ffi_free(cube).
 ffi_free(projection).
 ffi_free(view).
 glGetError().
-.jbogl .buffer .destroy(vbo).
+.graphics .buffer .destroy(vbo).
 glDeleteProgram(prog).
-.jbogl .texture .destroy(red).
-.jbogl .render .destroy(fb).
-.jbogl .texture .destroy(target_texture).
+.graphics .texture .destroy(red).
+.graphics .render .destroy(fb).
+.graphics .texture .destroy(target_texture).
 ffi_free(data).
 ffi_free(pixels).
 ffi_free(attributes).

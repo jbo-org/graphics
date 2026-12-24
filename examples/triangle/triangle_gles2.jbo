@@ -1,11 +1,11 @@
 # 100% Pure JBO Triangle App — OpenGL ES 2.0 / EGL / WebGL 1.0 (Zero C Files)
-# Calls libglfw.so.3 and libGLESv2.so.2 directly via jbocc FFI (or built-in WebGL shim).
-# Requires jbocc ticket 0014 (ffi_write_str + built-in WebGL gl/gles2 shim).
+# Calls libglfw.so.3 and libGLESv2.so.2 directly via compiler FFI (or built-in WebGL shim).
+# Requires compiler ticket 0014 (ffi_write_str + built-in WebGL gl/gles2 shim).
 #
 # Run with:
-#   ../jbocc/build/jbocc --run examples/triangle/triangle_gles2.jbo
+#   jbo --run examples/triangle/triangle_gles2.jbo
 
-sarcu_girzu github.com/SamSoupSauce/jbogl.
+sarcu_girzu github.com/jbo-org/graphics.
 
 cpacu_sorcu gles2 "libGLESv2.so.2".
 
@@ -21,7 +21,7 @@ bartu_fancu glfw glfwWindowShouldClose ptr -> i32.
 bartu_fancu glfw glfwSwapBuffers ptr -> void.
 bartu_fancu glfw glfwPollEvents -> void.
 
-# Direct OpenGL ES 2.0 bindings (zero libjbogl.so)
+# Direct OpenGL ES 2.0 bindings (zero libgraphics.so)
 bartu_fancu gles2 glViewport i32 i32 i32 i32 -> void.
 bartu_fancu gles2 glClearColor f32 f32 f32 f32 -> void.
 bartu_fancu gles2 glClear u32 -> void.
@@ -69,7 +69,7 @@ glfwWindowHint(GLFW_CONTEXT_CREATION_API, GLFW_EGL_CONTEXT_API).
 glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 2).
 glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 0).
 
-win = glfwCreateWindow(800, 600, "jbogl - 100% Pure JBO Triangle (GLES2 / Zero C)", null, null).
+win = glfwCreateWindow(800, 600, "graphics - 100% Pure JBO Triangle (GLES2 / Zero C)", null, null).
 glfwMakeContextCurrent(win).
 glfwSwapInterval(1).
 glViewport(0, 0, 800, 600).

@@ -1,12 +1,14 @@
 """Linux integration checks. Run from the checkout with python3 tests/check.py."""
 import os
+import shutil
+import sys
 from pathlib import Path
 import re
 import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPILER = Path(os.environ.get("JBOCC", ROOT.parent / "jbocc/build/jbocc")).resolve()
+COMPILER = shutil.which("jbo") or sys.exit("the jbo compiler command must be on PATH")
 ENV = dict(os.environ, EGL_PLATFORM="surfaceless", JBO_PACKAGE_PATH=str(ROOT.parent))
 
 

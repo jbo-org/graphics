@@ -1,5 +1,5 @@
 # Native GLFW extensions, loaded after the core package.
-girzu .jbogl .desktop.
+girzu .graphics .desktop.
 bartu_fancu glfw glfwGetWindowSize ptr ptr ptr -> void.
 bartu_fancu glfw glfwSetWindowPos ptr i32 i32 -> void.
 bartu_fancu glfw glfwSetWindowIcon ptr i32 ptr -> void.

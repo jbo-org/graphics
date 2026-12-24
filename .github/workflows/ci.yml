@@ -11,20 +11,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { path: jbogl }
+        with: { path: graphics }
       - uses: actions/checkout@v4
-        with: { repository: jbo-org/jbocc, path: jbocc }
+        with: { repository: jbo-org/compiler, path: compiler }
       - name: Install dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y cmake build-essential libglfw3 libegl1 libgles2 libgl1-mesa-dri \
             libcairo2 libpango-1.0-0 libpangocairo-1.0-0 librsvg2-2 libglib2.0-0
-      - name: Build jbocc
-        run: cmake -S jbocc -B jbocc/build -DCMAKE_BUILD_TYPE=Release && cmake --build jbocc/build -j
+      - name: Build and install the jbo compiler
+        run: |
+          cmake -S compiler -B compiler/build -DCMAKE_BUILD_TYPE=Release && cmake --build compiler/build -j
+          mkdir -p "$HOME/bin"
+          for n in jbo jbocc; do [ -x compiler/build/$n ] && install -m755 compiler/build/$n "$HOME/bin/jbo" && break; done
+          echo "$HOME/bin" >> "$GITHUB_PATH"
       - name: Run tests
-        run: python3 jbogl/tests/check.py
-        env:
-          JBOCC: ${{ github.workspace }}/jbocc/build/jbocc
+        run: python3 graphics/tests/check.py
 
   build:
     name: Build ${{ matrix.name }}
@@ -47,21 +49,24 @@ jobs:
           - { name: WebASM,    target: wasm }
     steps:
       - uses: actions/checkout@v4
-        with: { path: jbogl }
+        with: { path: graphics }
       - uses: actions/checkout@v4
-        with: { repository: jbo-org/jbocc, path: jbocc }
-      - name: Build jbocc
+        with: { repository: jbo-org/compiler, path: compiler }
+      - name: Build and install the jbo compiler
         run: |
           sudo apt-get update && sudo apt-get install -y cmake build-essential
-          cmake -S jbocc -B jbocc/build -DCMAKE_BUILD_TYPE=Release && cmake --build jbocc/build -j
+          cmake -S compiler -B compiler/build -DCMAKE_BUILD_TYPE=Release && cmake --build compiler/build -j
+          mkdir -p "$HOME/bin"
+          for n in jbo jbocc; do [ -x compiler/build/$n ] && install -m755 compiler/build/$n "$HOME/bin/jbo" && break; done
+          echo "$HOME/bin" >> "$GITHUB_PATH"
       - name: Compile triangles
         timeout-minutes: 10
         env:
           JBO_PACKAGE_PATH: ${{ github.workspace }}
         run: |
           mkdir -p out
-          J=$PWD/jbocc/build/jbocc
-          cd jbogl
+          J=jbo
+          cd graphics
           for src in triangle triangle_gles2; do
             if [ "${{ matrix.target }}" = wasm ]; then
               $J --wasm=../out/$src.wasm examples/triangle/$src.jbo
@@ -71,5 +76,5 @@ jobs:
           done
       - uses: actions/upload-artifact@v4
         with:
-          name: jbogl-${{ matrix.name }}
+          name: graphics-${{ matrix.name }}
           path: out

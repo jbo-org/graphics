@@ -1,4 +1,4 @@
-girzu .jbogl .render.
+girzu .graphics .render.
 
 fancu .target(tex) u32 gasnu
     slot = ffi_alloc(4).

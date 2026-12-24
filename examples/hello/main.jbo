@@ -1,5 +1,5 @@
-sarcu_girzu github.com/SamSoupSauce/jbogl.
-pilno .jbogl .window.
+sarcu_girzu github.com/jbo-org/graphics.
+pilno .graphics .window.
 ready = glfwInit().
 ganai ready gi
     win = .open(800, 600, "Hello Window").

@@ -1,4 +1,4 @@
-girzu .jbogl .draw.
+girzu .graphics .draw.
 
 # Four interleaved floats per vertex. Convert top-left pixels in the shader.
 fancu .vertex(data, offset, x, y, u, v) noda gasnu
@@ -10,18 +10,18 @@ fanmo fancu.
 
 fancu .sprite(data, index, x, y, w, h, u, v, duv, dv) noda gasnu
     i = index * 96.
-    .jbogl .draw .vertex(data, i, x, y, u, v).
-    .jbogl .draw .vertex(data, i + 16, x, y + h, u, v + dv).
-    .jbogl .draw .vertex(data, i + 32, x + w, y, u + duv, v).
-    .jbogl .draw .vertex(data, i + 48, x + w, y, u + duv, v).
-    .jbogl .draw .vertex(data, i + 64, x, y + h, u, v + dv).
-    .jbogl .draw .vertex(data, i + 80, x + w, y + h, u + duv, v + dv).
+    .graphics .draw .vertex(data, i, x, y, u, v).
+    .graphics .draw .vertex(data, i + 16, x, y + h, u, v + dv).
+    .graphics .draw .vertex(data, i + 32, x + w, y, u + duv, v).
+    .graphics .draw .vertex(data, i + 48, x + w, y, u + duv, v).
+    .graphics .draw .vertex(data, i + 64, x, y + h, u, v + dv).
+    .graphics .draw .vertex(data, i + 80, x + w, y + h, u + duv, v + dv).
 fanmo fancu.
 
 fancu .program() u32 gasnu
-    vs = .jbogl .shader .compile(35633, "attribute vec4 point; uniform vec2 screen; varying vec2 uv; void main(){uv=point.zw; gl_Position=vec4(point.xy/screen*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);}").
-    fs = .jbogl .shader .compile(35632, "#ifdef GL_ES\nprecision mediump float;\n#endif\nvarying vec2 uv; uniform sampler2D image; void main(){gl_FragColor=texture2D(image,uv);}").
-    xruti .jbogl .shader .link(vs, fs).
+    vs = .graphics .shader .compile(35633, "attribute vec4 point; uniform vec2 screen; varying vec2 uv; void main(){uv=point.zw; gl_Position=vec4(point.xy/screen*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);}").
+    fs = .graphics .shader .compile(35632, "#ifdef GL_ES\nprecision mediump float;\n#endif\nvarying vec2 uv; uniform sampler2D image; void main(){gl_FragColor=texture2D(image,uv);}").
+    xruti .graphics .shader .link(vs, fs).
 fanmo fancu.
 
 fancu .flush(prog, vbo, tex, w, h, count) noda gasnu
@@ -38,14 +38,14 @@ fancu .flush(prog, vbo, tex, w, h, count) noda gasnu
 fanmo fancu.
 
 fancu .animated() u32 gasnu
-    vs = .jbogl .shader .compile(35633, "attribute vec4 point; uniform float clock; uniform vec2 screen; varying vec2 uv; void main(){uv=point.zw; gl_Position=vec4((point.xy+vec2(0.,10.+8.*sin(clock*3.+floor(point.x/15.)*.24)))/screen*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);}").
-    fs = .jbogl .shader .compile(35632, "#ifdef GL_ES\nprecision mediump float;\n#endif\nvarying vec2 uv; uniform sampler2D image; void main(){gl_FragColor=texture2D(image,uv);}").
-    xruti .jbogl .shader .link(vs, fs).
+    vs = .graphics .shader .compile(35633, "attribute vec4 point; uniform float clock; uniform vec2 screen; varying vec2 uv; void main(){uv=point.zw; gl_Position=vec4((point.xy+vec2(0.,10.+8.*sin(clock*3.+floor(point.x/15.)*.24)))/screen*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);}").
+    fs = .graphics .shader .compile(35632, "#ifdef GL_ES\nprecision mediump float;\n#endif\nvarying vec2 uv; uniform sampler2D image; void main(){gl_FragColor=texture2D(image,uv);}").
+    xruti .graphics .shader .link(vs, fs).
 fanmo fancu.
 
 fancu .surface() u32 gasnu
-    vs = .jbogl .shader .compile(35633, "attribute vec4 point; uniform vec2 screen; varying vec2 uv; void main(){uv=point.zw; gl_Position=vec4(point.xy/screen*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);}").
-    fs = .jbogl .shader .compile(35632, "#ifdef GL_ES\nprecision mediump float;\n#endif\nvarying vec2 uv; uniform sampler2D image; void main(){gl_FragColor=texture2D(image,uv).bgra;}").
-    xruti .jbogl .shader .link(vs, fs).
+    vs = .graphics .shader .compile(35633, "attribute vec4 point; uniform vec2 screen; varying vec2 uv; void main(){uv=point.zw; gl_Position=vec4(point.xy/screen*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);}").
+    fs = .graphics .shader .compile(35632, "#ifdef GL_ES\nprecision mediump float;\n#endif\nvarying vec2 uv; uniform sampler2D image; void main(){gl_FragColor=texture2D(image,uv).bgra;}").
+    xruti .graphics .shader .link(vs, fs).
 fanmo fancu.
 

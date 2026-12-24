@@ -1,6 +1,6 @@
 # Extend advanced input
 
-Phase 3 of the jbogl 1.0 plan, paired with jbocc ticket 0017 (devices).
+Phase 3 of the graphics 1.0 plan, paired with compiler ticket 0017 (devices).
 
 Keep the library pure JBO. Cover the public API with a standalone example, reference documentation and a regression test.
 

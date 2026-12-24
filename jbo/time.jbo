@@ -1,4 +1,4 @@
-girzu .jbogl .time.
+girzu .graphics .time.
 bartu_fancu glfw glfwGetTime -> f64.
 
 fancu .elapsed(start) f64 gasnu

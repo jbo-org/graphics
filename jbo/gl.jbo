@@ -1,4 +1,4 @@
-girzu .jbogl .gl.
+girzu .graphics .gl.
 bartu_fancu gl glActiveTexture u32 -> void.
 bartu_fancu gl glGenTextures i32 ptr -> void.
 bartu_fancu gl glBindTexture u32 u32 -> void.

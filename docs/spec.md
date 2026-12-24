@@ -1,6 +1,6 @@
-# jbogl Cross-Platform Subset Specification
+# graphics Cross-Platform Subset Specification
 
-`jbogl` defines the **lowest-common-denominator programmable OpenGL subset** that runs with identical semantics on:
+`graphics` defines the **lowest-common-denominator programmable OpenGL subset** that runs with identical semantics on:
 
 | Platform | Underlying API | Baseline Version |
 |---|---|---|
@@ -35,7 +35,7 @@
 Write shaders targeting **GLSL ES 1.00** semantics:
 
 - Use `attribute` and `varying` in vertex shaders; `varying` and `gl_FragColor` in fragment shaders.
-- Declare `precision mediump float;` only via `jbogl` (or rely on `jbogl_shader_source` adapting headers automatically per backend).
+- Declare `precision mediump float;` only via `graphics` (or rely on `jbogl_shader_source` adapting headers automatically per backend).
 - On Desktop OpenGL 3.3 Core, `jbogl_shader_source` automatically rewrites:
   - Vertex: `attribute` → `in`, `varying` → `out`, strips `precision` qualifiers, prepends `#version 330 core`.
   - Fragment: `varying` → `in`, `gl_FragColor` → `jbogl_frag_color` with `out vec4 jbogl_frag_color;`, strips `precision` qualifiers, prepends `#version 330 core`.
@@ -47,6 +47,6 @@ Write shaders targeting **GLSL ES 1.00** semantics:
 - Matrices passed to `uniform_mat4` are **column-major** 16-float arrays.
 - For WebGL 1 compatibility, non-power-of-two (NPOT) textures must use `CLAMP_TO_EDGE` and non-mipmapped filtering (`NEAREST` or `LINEAR`).
 
-## Note on Current `jbocc` Compilation Model
+## Note on Current `compiler` Compilation Model
 
-As of `jbocc` v0.8.0, `jbocc` compile-time folds `fancu`/expression bodies and its `--wasm` target emits precomputed UTF-8 output via `env.write`. The `jbo/jbogl.jbo` package defines the typed Lojban API (`girzu .jbogl.`, `stura`, `fancu`, constants, and math structs) matching `include/jbogl.h`, while the C backends execute live GL calls today.
+As of `compiler` v0.8.0, `compiler` compile-time folds `fancu`/expression bodies and its `--wasm` target emits precomputed UTF-8 output via `env.write`. The `jbo/graphics.jbo` package defines the typed Lojban API (`girzu .graphics.`, `stura`, `fancu`, constants, and math structs) matching `include/graphics.h`, while the C backends execute live GL calls today.

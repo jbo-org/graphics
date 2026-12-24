@@ -1,10 +1,12 @@
 """Run two frames of each demo through real, invisible GLFW windows on Linux."""
 from pathlib import Path
 import os
+import shutil
+import sys
 import subprocess
 
 root = Path(__file__).resolve().parents[1]
-compiler = Path(os.getenv("JBOCC", root.parent / "jbocc/build/jbocc")).resolve()
+compiler = shutil.which("jbo") or sys.exit("the jbo compiler command must be on PATH")
 for script in sorted((root / "examples").glob("*/main.jbo")):
     source = script.read_text()
     source = source.replace("ganai ready gi", "ready. ganai ready gi\n    glfwWindowHint(131076,0).")
