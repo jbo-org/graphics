@@ -21,7 +21,8 @@
         "jbo/math.jbo",
         "jbo/camera.jbo",
         "jbo/mesh.jbo",
-        "jbo/scene.jbo"
+        "jbo/scene.jbo",
+        "jbo/container.jbo"
       ],
       "c_libs": [
         "glfw",

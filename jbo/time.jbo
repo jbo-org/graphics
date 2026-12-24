@@ -1,6 +1,17 @@
 girzu .graphics .time.
 bartu_fancu glfw glfwGetTime -> f64.
+bartu_fancu glfw glfwWaitEventsTimeout f64 -> void.
+
+fancu .now() f64 gasnu
+    xruti glfwGetTime().
+fanmo fancu.
 
 fancu .elapsed(start) f64 gasnu
     xruti glfwGetTime() - start.
+fanmo fancu.
+
+# Cap framerate for low-render-speed loops (e.g. 2D menus).
+fancu .limit(start, fps) noda gasnu
+    rem = (1.0 / fps) - (glfwGetTime() - start).
+    glfwWaitEventsTimeout(rem).
 fanmo fancu.

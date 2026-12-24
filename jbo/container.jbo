@@ -1,0 +1,113 @@
+# Flexbox-like recursive container tree node and 2D quad renderer.
+
+girzu .graphics .container.
+
+# Node memory layout (96 bytes):
+#   0: dir (i32: 0=row, 1=col)
+#   4: justify (i32: 0=start, 1=center, 2=end, 3=space-between)
+#   8: align (i32: 0=start, 1=center, 2=end, 3=stretch)
+#  12: gap (f32)
+#  16: pad (f32)
+#  20: w (f32, <=0 auto)
+#  24: h (f32, <=0 auto)
+#  28: grow (f32)
+#  32: r (f32), 36: g (f32), 40: b (f32), 44: a (f32)
+#  48: x (f32), 52: y (f32), 56: cw (f32), 60: ch (f32)
+#  64: count (i32), 68: cap (i32)
+#  72: children (ptr)
+
+fancu .node() ptr gasnu
+    n = ffi_alloc(96).
+    ffi_write_i32(n, 0, 0).
+    ffi_write_i32(n, 4, 0).
+    ffi_write_i32(n, 8, 3).
+    ffi_write_f32(n, 12, 0.0).
+    ffi_write_f32(n, 16, 0.0).
+    ffi_write_f32(n, 20, 0.0).
+    ffi_write_f32(n, 24, 0.0).
+    ffi_write_f32(n, 28, 0.0).
+    ffi_write_f32(n, 32, 0.0).
+    ffi_write_f32(n, 36, 0.0).
+    ffi_write_f32(n, 40, 0.0).
+    ffi_write_f32(n, 44, 0.0).
+    ffi_write_f32(n, 48, 0.0).
+    ffi_write_f32(n, 52, 0.0).
+    ffi_write_f32(n, 56, 0.0).
+    ffi_write_f32(n, 60, 0.0).
+    ffi_write_i32(n, 64, 0).
+    ffi_write_i32(n, 68, 16).
+    ffi_write_ptr(n, 72, ffi_alloc(128)).
+    xruti n.
+fanmo fancu.
+
+fancu .set .dir(n, d) noda gasnu
+    ffi_write_i32(n, 0, d).
+fanmo fancu.
+
+fancu .set .gap(n, g) noda gasnu
+    ffi_write_f32(n, 12, g).
+fanmo fancu.
+
+fancu .set .pad(n, p) noda gasnu
+    ffi_write_f32(n, 16, p).
+fanmo fancu.
+
+fancu .set .size(n, w, h) noda gasnu
+    ffi_write_f32(n, 20, w).
+    ffi_write_f32(n, 24, h).
+fanmo fancu.
+
+fancu .set .grow(n, g) noda gasnu
+    ffi_write_f32(n, 28, g).
+fanmo fancu.
+
+fancu .set .bg(n, r, g, b, a) noda gasnu
+    ffi_write_f32(n, 32, r).
+    ffi_write_f32(n, 36, g).
+    ffi_write_f32(n, 40, b).
+    ffi_write_f32(n, 44, a).
+fanmo fancu.
+
+fancu .add(parent, child) noda gasnu
+    count = ffi_read_i32(parent, 64).
+    kids = ffi_read_ptr(parent, 72).
+    ffi_write_ptr(kids, count * 8, child).
+    ffi_write_i32(parent, 64, count + 1).
+fanmo fancu.
+
+fancu .free(n) noda gasnu
+    ffi_free(ffi_read_ptr(n, 72)).
+    ffi_free(n).
+fanmo fancu.
+
+fancu .program() u32 gasnu
+    vs = .graphics .shader .compile(35633, "attribute vec2 pos; uniform vec2 screen; void main(){gl_Position=vec4(pos/screen*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);}").
+    fs = .graphics .shader .compile(35632, "#ifdef GL_ES\nprecision mediump float;\n#endif\nuniform vec4 color; void main(){gl_FragColor=color;}").
+    xruti .graphics .shader .link(vs, fs).
+fanmo fancu.
+
+fancu .draw .quad(x, y, w, h, r, g, b, a, prog, vbo, sw, sh, quad) noda gasnu
+    ffi_write_f32(quad, 0, x).
+    ffi_write_f32(quad, 4, y).
+    ffi_write_f32(quad, 8, x).
+    ffi_write_f32(quad, 12, y + h).
+    ffi_write_f32(quad, 16, x + w).
+    ffi_write_f32(quad, 20, y).
+    ffi_write_f32(quad, 24, x + w).
+    ffi_write_f32(quad, 28, y).
+    ffi_write_f32(quad, 32, x).
+    ffi_write_f32(quad, 36, y + h).
+    ffi_write_f32(quad, 40, x + w).
+    ffi_write_f32(quad, 44, y + h).
+
+    glUseProgram(prog).
+    glUniform2f(glGetUniformLocation(prog, "screen"), sw, sh).
+    glUniform4f(glGetUniformLocation(prog, "color"), r, g, b, a).
+    glBindBuffer(34962, vbo).
+    glBufferData(34962, 48, quad, 35048).
+    attr = glGetAttribLocation(prog, "pos").
+    glEnableVertexAttribArray(attr).
+    glVertexAttribPointer(attr, 2, 5126, 0, 8, 0).
+    glDrawArrays(4, 0, 6).
+    glDisableVertexAttribArray(attr).
+fanmo fancu.
