@@ -1,0 +1,26 @@
+girzu .jbogl .svg.
+cpacu_sorcu rsvg "librsvg-2.so.2".
+bartu_fancu rsvg rsvg_handle_new_from_data ptr u64 ptr -> ptr.
+bartu_fancu rsvg rsvg_handle_render_document ptr ptr ptr ptr -> i32.
+bartu_fancu rsvg rsvg_handle_render_layer ptr ptr str ptr ptr -> i32.
+bartu_fancu rsvg rsvg_handle_get_geometry_for_layer ptr str ptr ptr ptr ptr -> i32.
+bartu_fancu rsvg rsvg_handle_set_dpi ptr f64 -> void.
+
+# No base URI is supplied. File and network references remain unavailable.
+fancu .load(path) ptr gasnu
+    size = ffi_alloc(4).
+    bytes = ffi_load_file(path, size).
+    doc = rsvg_handle_new_from_data(bytes, ffi_read_i32(size, 0), null).
+    ffi_free(size).
+    ffi_free(bytes).
+    xruti doc.
+fanmo fancu.
+
+fancu .viewport(x, y, w, h) ptr gasnu
+    rect = ffi_alloc(32).
+    ffi_write_f64(rect, 0, x).
+    ffi_write_f64(rect, 8, y).
+    ffi_write_f64(rect, 16, w).
+    ffi_write_f64(rect, 24, h).
+    xruti rect.
+fanmo fancu.

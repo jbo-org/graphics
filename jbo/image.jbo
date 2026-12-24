@@ -1,0 +1,47 @@
+# Cairo surfaces use premultiplied native ARGB32. On little-endian Linux,
+# sample the GL upload with .bgra and blend ONE, ONE_MINUS_SRC_ALPHA.
+girzu .jbogl .image.
+cpacu_sorcu cairo "libcairo.so.2".
+bartu_fancu cairo cairo_image_surface_create i32 i32 i32 -> ptr.
+bartu_fancu cairo cairo_image_surface_create_from_png str -> ptr.
+bartu_fancu cairo cairo_image_surface_get_width ptr -> i32.
+bartu_fancu cairo cairo_image_surface_get_height ptr -> i32.
+bartu_fancu cairo cairo_image_surface_get_data ptr -> ptr.
+bartu_fancu cairo cairo_surface_status ptr -> i32.
+bartu_fancu cairo cairo_surface_flush ptr -> void.
+bartu_fancu cairo cairo_surface_write_to_png ptr str -> i32.
+bartu_fancu cairo cairo_surface_destroy ptr -> void.
+bartu_fancu cairo cairo_create ptr -> ptr.
+bartu_fancu cairo cairo_destroy ptr -> void.
+bartu_fancu cairo cairo_set_source_rgba ptr f64 f64 f64 f64 -> void.
+bartu_fancu cairo cairo_move_to ptr f64 f64 -> void.
+bartu_fancu cairo cairo_line_to ptr f64 f64 -> void.
+bartu_fancu cairo cairo_curve_to ptr f64 f64 f64 f64 f64 f64 -> void.
+bartu_fancu cairo cairo_close_path ptr -> void.
+bartu_fancu cairo cairo_rectangle ptr f64 f64 f64 f64 -> void.
+bartu_fancu cairo cairo_arc ptr f64 f64 f64 f64 f64 -> void.
+bartu_fancu cairo cairo_save ptr -> void.
+bartu_fancu cairo cairo_restore ptr -> void.
+bartu_fancu cairo cairo_scale ptr f64 f64 -> void.
+bartu_fancu cairo cairo_rotate ptr f64 -> void.
+bartu_fancu cairo cairo_translate ptr f64 f64 -> void.
+bartu_fancu cairo cairo_fill ptr -> void.
+bartu_fancu cairo cairo_fill_preserve ptr -> void.
+bartu_fancu cairo cairo_clip ptr -> void.
+bartu_fancu cairo cairo_stroke ptr -> void.
+bartu_fancu cairo cairo_set_line_width ptr f64 -> void.
+bartu_fancu cairo cairo_in_fill ptr f64 f64 -> i32.
+bartu_fancu cairo cairo_in_stroke ptr f64 f64 -> i32.
+bartu_fancu cairo cairo_paint ptr -> void.
+bartu_fancu cairo cairo_new_path ptr -> void.
+cpacu_sorcu gobject "libgobject-2.0.so.0".
+bartu_fancu gobject g_object_unref ptr -> void.
+
+fancu .surface(w, h) ptr gasnu
+    xruti cairo_image_surface_create(0, w, h).
+fanmo fancu.
+
+fancu .pixels(surface) ptr gasnu
+    cairo_surface_flush(surface).
+    xruti cairo_image_surface_get_data(surface).
+fanmo fancu.

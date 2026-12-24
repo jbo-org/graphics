@@ -1,0 +1,41 @@
+girzu .jbogl .gl.
+bartu_fancu gl glActiveTexture u32 -> void.
+bartu_fancu gl glGenTextures i32 ptr -> void.
+bartu_fancu gl glBindTexture u32 u32 -> void.
+bartu_fancu gl glDeleteTextures i32 ptr -> void.
+bartu_fancu gl glTexImage2D u32 i32 i32 i32 i32 i32 u32 u32 ptr -> void.
+bartu_fancu gl glTexSubImage2D u32 i32 i32 i32 i32 i32 u32 u32 ptr -> void.
+bartu_fancu gl glTexParameteri u32 u32 i32 -> void.
+bartu_fancu gl glTexParameterf u32 u32 f32 -> void.
+bartu_fancu gl glGenerateMipmap u32 -> void.
+bartu_fancu gl glPixelStorei u32 i32 -> void.
+bartu_fancu gl glReadPixels i32 i32 i32 i32 u32 u32 ptr -> void.
+bartu_fancu gl glGenFramebuffers i32 ptr -> void.
+bartu_fancu gl glDeleteFramebuffers i32 ptr -> void.
+bartu_fancu gl glBindFramebuffer u32 u32 -> void.
+bartu_fancu gl glFramebufferTexture2D u32 u32 u32 u32 i32 -> void.
+bartu_fancu gl glGenRenderbuffers i32 ptr -> void.
+bartu_fancu gl glDeleteRenderbuffers i32 ptr -> void.
+bartu_fancu gl glBindRenderbuffer u32 u32 -> void.
+bartu_fancu gl glRenderbufferStorage u32 u32 i32 i32 -> void.
+bartu_fancu gl glFramebufferRenderbuffer u32 u32 u32 u32 -> void.
+bartu_fancu gl glGetIntegerv u32 ptr -> void.
+bartu_fancu gl glBlendEquation u32 -> void.
+bartu_fancu gl glBlendFuncSeparate u32 u32 u32 u32 -> void.
+bartu_fancu gl glBlendEquationSeparate u32 u32 -> void.
+bartu_fancu gl glColorMask i32 i32 i32 i32 -> void.
+bartu_fancu gl glFrontFace u32 -> void.
+bartu_fancu gl glLineWidth f32 -> void.
+bartu_fancu gl glPolygonOffset f32 f32 -> void.
+bartu_fancu gl glStencilFunc u32 i32 u32 -> void.
+bartu_fancu gl glStencilOp u32 u32 u32 -> void.
+bartu_fancu gl glStencilMask u32 -> void.
+bartu_fancu gl glClearStencil i32 -> void.
+bartu_fancu gl glUniformMatrix3fv i32 i32 i32 ptr -> void.
+bartu_fancu gl glUniformMatrix2fv i32 i32 i32 ptr -> void.
+bartu_fancu gl glBindAttribLocation u32 u32 str -> void.
+bartu_fancu gl glFlush -> void.
+bartu_fancu gl glFinish -> void.
+bartu_fancu gl glCheckFramebufferStatus u32 -> u32.
+bartu_fancu gl glGetShaderInfoLog u32 i32 ptr ptr -> void.
+bartu_fancu gl glGetProgramInfoLog u32 i32 ptr ptr -> void.

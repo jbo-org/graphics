@@ -1,0 +1,58 @@
+girzu .jbogl .camera.
+
+fancu .perspective(matrix, focal, aspect, near, far) noda gasnu
+    ffi_write_f32(matrix, 0, focal / aspect).
+    ffi_write_f32(matrix, 4, 0).
+    ffi_write_f32(matrix, 8, 0).
+    ffi_write_f32(matrix, 12, 0).
+    ffi_write_f32(matrix, 16, 0).
+    ffi_write_f32(matrix, 20, focal).
+    ffi_write_f32(matrix, 24, 0).
+    ffi_write_f32(matrix, 28, 0).
+    ffi_write_f32(matrix, 32, 0).
+    ffi_write_f32(matrix, 36, 0).
+    ffi_write_f32(matrix, 40, (far + near) / (near - far)).
+    ffi_write_f32(matrix, 44, -1).
+    ffi_write_f32(matrix, 48, 0).
+    ffi_write_f32(matrix, 52, 0).
+    ffi_write_f32(matrix, 56, 2 * far * near / (near - far)).
+    ffi_write_f32(matrix, 60, 0).
+fanmo fancu.
+
+fancu .ortho(matrix, w, h, near, far) noda gasnu
+    ffi_write_f32(matrix, 0, 2 / w).
+    ffi_write_f32(matrix, 4, 0).
+    ffi_write_f32(matrix, 8, 0).
+    ffi_write_f32(matrix, 12, 0).
+    ffi_write_f32(matrix, 16, 0).
+    ffi_write_f32(matrix, 20, -2 / h).
+    ffi_write_f32(matrix, 24, 0).
+    ffi_write_f32(matrix, 28, 0).
+    ffi_write_f32(matrix, 32, 0).
+    ffi_write_f32(matrix, 36, 0).
+    ffi_write_f32(matrix, 40, 2 / (near - far)).
+    ffi_write_f32(matrix, 44, 0).
+    ffi_write_f32(matrix, 48, -1).
+    ffi_write_f32(matrix, 52, 1).
+    ffi_write_f32(matrix, 56, (far + near) / (near - far)).
+    ffi_write_f32(matrix, 60, 1).
+fanmo fancu.
+
+fancu .translate(matrix, x, y, z) noda gasnu
+    ffi_write_f32(matrix, 0, 1).
+    ffi_write_f32(matrix, 4, 0).
+    ffi_write_f32(matrix, 8, 0).
+    ffi_write_f32(matrix, 12, 0).
+    ffi_write_f32(matrix, 16, 0).
+    ffi_write_f32(matrix, 20, 1).
+    ffi_write_f32(matrix, 24, 0).
+    ffi_write_f32(matrix, 28, 0).
+    ffi_write_f32(matrix, 32, 0).
+    ffi_write_f32(matrix, 36, 0).
+    ffi_write_f32(matrix, 40, 1).
+    ffi_write_f32(matrix, 44, 0).
+    ffi_write_f32(matrix, 48, x).
+    ffi_write_f32(matrix, 52, y).
+    ffi_write_f32(matrix, 56, z).
+    ffi_write_f32(matrix, 60, 1).
+fanmo fancu.

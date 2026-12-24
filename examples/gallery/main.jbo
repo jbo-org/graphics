@@ -1,0 +1,55 @@
+sarcu_girzu github.com/SamSoupSauce/jbogl.
+pilno .jbogl .window.
+ready = glfwInit().
+ganai ready gi
+    win = .open .es(960, 600, "3D Gallery | Move the mouse").
+    ganai win != null gi
+        glfwMakeContextCurrent(win).
+        glfwSwapInterval(1).
+        width = ffi_alloc(4).
+        height = ffi_alloc(4).
+        mx = ffi_alloc(8).
+        my = ffi_alloc(8).
+        geometry = ffi_alloc(1152).
+        .jbogl .mesh .cube(geometry).
+        cube = .jbogl .buffer .create().
+        .jbogl .buffer .upload(cube,1152,geometry,35044).
+        ffi_free(geometry).
+        projection = ffi_alloc(64).
+        view = ffi_alloc(64).
+        .jbogl .camera .perspective(projection,2,1.6,0.1,100).
+        mesh = .jbogl .mesh .program().
+        pattern = ffi_alloc(16).
+        a = ffi_write_i32(pattern,0,-11158517).
+        a = ffi_write_i32(pattern,4,-344551).
+        a = ffi_write_i32(pattern,8,-344551).
+        a = ffi_write_i32(pattern,12,-11158517).
+        tiles = .jbogl .texture .create(2,2,pattern).
+        ffi_free(pattern).
+        glTexParameteri(3553,10240,9728).
+        cabna glfwWindowShouldClose(win) == 0 gasnu
+            .resize .viewport(win, width, height).
+            glfwGetCursorPos(win, mx, my).
+            x = ffi_read_f64(mx, 0).
+            y = ffi_read_f64(my, 0).
+            t = glfwGetTime().
+            glClearColor(0.025, 0.045, 0.09, 1).
+            glClear(16640).
+            .jbogl .camera .translate(view,0,(y-300)/400,-5).
+            .jbogl .mesh .draw(mesh,cube,tiles,projection,view,t*0.4+x/160,36).
+            glfwSetWindowShouldClose(win, glfwGetKey(win, 256)).
+            .present(win).
+        fanmo cabna.
+        .jbogl .buffer .destroy(cube).
+        .jbogl .texture .destroy(tiles).
+        glDeleteProgram(mesh).
+        ffi_free(projection).
+        ffi_free(view).
+        ffi_free(mx).
+        ffi_free(my).
+        ffi_free(width).
+        ffi_free(height).
+        glfwDestroyWindow(win).
+    fanmo ganai.
+    glfwTerminate().
+fanmo ganai.

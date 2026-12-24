@@ -1,0 +1,14 @@
+{
+  "name": "svg",
+  "author": "sam@samuel-meyers.com",
+  "version": "0.1.0",
+  "outputs": [
+    {
+      "name": "svg",
+      "type": "script",
+      "sources": [
+        "main.jbo"
+      ]
+    }
+  ]
+}

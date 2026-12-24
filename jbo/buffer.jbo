@@ -1,0 +1,6 @@
+girzu .jbogl .buffer.
+
+fancu .upload(id, size, data, usage) noda gasnu
+    glBindBuffer(34962, id).
+    glBufferData(34962, size, data, usage).
+fanmo fancu.

@@ -1,0 +1,75 @@
+name: ci
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  test-linux:
+    name: Test (Linux x64, headless EGL)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: jbogl }
+      - uses: actions/checkout@v4
+        with: { repository: jbo-org/jbocc, path: jbocc }
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake build-essential libglfw3 libegl1 libgles2 libgl1-mesa-dri \
+            libcairo2 libpango-1.0-0 libpangocairo-1.0-0 librsvg2-2 libglib2.0-0
+      - name: Build jbocc
+        run: cmake -S jbocc -B jbocc/build -DCMAKE_BUILD_TYPE=Release && cmake --build jbocc/build -j
+      - name: Run tests
+        run: python3 jbogl/tests/check.py
+        env:
+          JBOCC: ${{ github.workspace }}/jbocc/build/jbocc
+
+  build:
+    name: Build ${{ matrix.name }}
+    needs: test-linux
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Win64,     target: windows-x64 }
+          - { name: WinARM,    target: windows-arm64 }
+          - { name: Mac64,     target: macos-x64 }
+          - { name: MacARM,    target: macos-arm64 }
+          - { name: Lin64,     target: linux-x64 }
+          - { name: LinARM,    target: linux-arm64 }
+          - { name: And32,     target: android-x86 }
+          - { name: And64,     target: android-x64 }
+          - { name: AndARM32,  target: android-armv7 }
+          - { name: AndARM64,  target: android-arm64 }
+          - { name: WebASM,    target: wasm }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: jbogl }
+      - uses: actions/checkout@v4
+        with: { repository: jbo-org/jbocc, path: jbocc }
+      - name: Build jbocc
+        run: |
+          sudo apt-get update && sudo apt-get install -y cmake build-essential
+          cmake -S jbocc -B jbocc/build -DCMAKE_BUILD_TYPE=Release && cmake --build jbocc/build -j
+      - name: Compile triangles
+        timeout-minutes: 10
+        env:
+          JBO_PACKAGE_PATH: ${{ github.workspace }}
+        run: |
+          mkdir -p out
+          J=$PWD/jbocc/build/jbocc
+          cd jbogl
+          for src in triangle triangle_gles2; do
+            if [ "${{ matrix.target }}" = wasm ]; then
+              $J --wasm=../out/$src.wasm examples/triangle/$src.jbo
+            else
+              $J -c -t ${{ matrix.target }} -o ../out/$src.o examples/triangle/$src.jbo
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jbogl-${{ matrix.name }}
+          path: out

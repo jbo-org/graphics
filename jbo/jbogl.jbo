@@ -1,0 +1,213 @@
+# jbogl — Pure JBO Cross-Platform OpenGL Interface (Zero C Files)
+# Common programmable subset across Desktop (OpenGL 3.3 Core),
+# Browser (WebGL 1.0 / GLSL ES 1.00), and Android / Linux (OpenGL ES 2.0).
+
+girzu .jbogl.
+
+# Error codes
+JBOGL_OK = 0.
+JBOGL_ERR_NO_CONTEXT = 1.
+JBOGL_ERR_INVALID_ENUM = 2.
+JBOGL_ERR_INVALID_VALUE = 3.
+JBOGL_ERR_INVALID_HANDLE = 4.
+JBOGL_ERR_SHADER_COMPILE = 5.
+JBOGL_ERR_PROGRAM_LINK = 6.
+JBOGL_ERR_OUT_OF_MEMORY = 7.
+JBOGL_ERR_UNSUPPORTED = 8.
+
+# Clear mask bits
+JBOGL_COLOR_BUFFER_BIT = 16384.
+JBOGL_DEPTH_BUFFER_BIT = 256.
+JBOGL_STENCIL_BUFFER_BIT = 1024.
+
+# Primitive modes
+JBOGL_POINTS = 0.
+JBOGL_LINES = 1.
+JBOGL_LINE_STRIP = 3.
+JBOGL_TRIANGLES = 4.
+JBOGL_TRIANGLE_STRIP = 5.
+JBOGL_TRIANGLE_FAN = 6.
+
+# Buffer targets and usage
+JBOGL_ARRAY_BUFFER = 34962.
+JBOGL_ELEMENT_ARRAY_BUFFER = 34963.
+JBOGL_STATIC_DRAW = 35044.
+JBOGL_DYNAMIC_DRAW = 35048.
+JBOGL_STREAM_DRAW = 35040.
+
+# Data types (indices restricted to u8 / u16 for WebGL 1 compatibility)
+JBOGL_BYTE = 5120.
+JBOGL_UNSIGNED_BYTE = 5121.
+JBOGL_SHORT = 5122.
+JBOGL_UNSIGNED_SHORT = 5123.
+JBOGL_FLOAT = 5126.
+
+# Shader types
+JBOGL_VERTEX_SHADER = 35633.
+JBOGL_FRAGMENT_SHADER = 35632.
+
+# Capabilities
+JBOGL_BLEND = 3042.
+JBOGL_CULL_FACE = 2884.
+JBOGL_DEPTH_TEST = 2929.
+JBOGL_SCISSOR_TEST = 3089.
+
+# Cull faces
+JBOGL_FRONT = 1028.
+JBOGL_BACK = 1029.
+
+# Depth functions
+JBOGL_LESS = 513.
+JBOGL_LEQUAL = 515.
+JBOGL_EQUAL = 514.
+JBOGL_ALWAYS = 519.
+
+# Blend factors
+JBOGL_ZERO = 0.
+JBOGL_ONE = 1.
+JBOGL_SRC_ALPHA = 770.
+JBOGL_ONE_MINUS_SRC_ALPHA = 771.
+JBOGL_DST_ALPHA = 772.
+JBOGL_ONE_MINUS_DST_ALPHA = 773.
+
+# Texture formats, filters, and wrap modes
+JBOGL_RGBA = 6408.
+JBOGL_RGB = 6407.
+JBOGL_ALPHA = 6406.
+JBOGL_TEXTURE_2D = 3553.
+JBOGL_TEXTURE0 = 33984.
+JBOGL_NEAREST = 9728.
+JBOGL_LINEAR = 9729.
+JBOGL_LINEAR_MIPMAP_LINEAR = 9987.
+JBOGL_CLAMP_TO_EDGE = 33071.
+JBOGL_REPEAT = 10497.
+JBOGL_MIRRORED_REPEAT = 33648.
+
+# Handle wrapper structs
+stura .buffer
+    ckaji .id klesi du u32.
+fanmo stura.
+
+stura .shader
+    ckaji .id klesi du u32.
+    ckaji .kind klesi du u32.
+fanmo stura.
+
+stura .program
+    ckaji .id klesi du u32.
+fanmo stura.
+
+stura .texture
+    ckaji .id klesi du u32.
+    ckaji .width klesi du i32.
+    ckaji .height klesi du i32.
+fanmo stura.
+
+stura .framebuffer
+    ckaji .id klesi du u32.
+fanmo stura.
+
+stura .color
+    ckaji .r klesi du f32.
+    ckaji .g klesi du f32.
+    ckaji .b klesi du f32.
+    ckaji .a klesi du f32.
+fanmo stura.
+
+stura .viewport .rect
+    ckaji .x klesi du i32.
+    ckaji .y klesi du i32.
+    ckaji .width klesi du i32.
+    ckaji .height klesi du i32.
+fanmo stura.
+
+# Direct system OpenGL bindings via jbocc FFI (zero C wrappers in jbogl).
+# On Emscripten/WebGL, jbocc resolves "gl" to the built-in WebGL shim (ticket 0014).
+cpacu_sorcu gl "libGL.so.1".
+
+bartu_fancu gl glGetError -> u32.
+bartu_fancu gl glGetString u32 -> str.
+bartu_fancu gl glViewport i32 i32 i32 i32 -> void.
+bartu_fancu gl glScissor i32 i32 i32 i32 -> void.
+bartu_fancu gl glClearColor f32 f32 f32 f32 -> void.
+bartu_fancu gl glClear u32 -> void.
+bartu_fancu gl glEnable u32 -> void.
+bartu_fancu gl glDisable u32 -> void.
+bartu_fancu gl glCullFace u32 -> void.
+bartu_fancu gl glDepthFunc u32 -> void.
+bartu_fancu gl glDepthMask i32 -> void.
+bartu_fancu gl glBlendFunc u32 u32 -> void.
+
+bartu_fancu gl glGenBuffers i32 ptr -> void.
+bartu_fancu gl glDeleteBuffers i32 ptr -> void.
+bartu_fancu gl glBindBuffer u32 u32 -> void.
+bartu_fancu gl glBufferData u32 i64 ptr u32 -> void.
+bartu_fancu gl glBufferSubData u32 i64 i64 ptr -> void.
+
+bartu_fancu gl glCreateShader u32 -> u32.
+bartu_fancu gl glDeleteShader u32 -> void.
+bartu_fancu gl glShaderSource u32 i32 ptr ptr -> void.
+bartu_fancu gl glCompileShader u32 -> void.
+bartu_fancu gl glGetShaderiv u32 u32 ptr -> void.
+
+bartu_fancu gl glCreateProgram -> u32.
+bartu_fancu gl glDeleteProgram u32 -> void.
+bartu_fancu gl glAttachShader u32 u32 -> void.
+bartu_fancu gl glLinkProgram u32 -> void.
+bartu_fancu gl glUseProgram u32 -> void.
+bartu_fancu gl glGetProgramiv u32 u32 ptr -> void.
+
+bartu_fancu gl glGetAttribLocation u32 str -> i32.
+bartu_fancu gl glEnableVertexAttribArray u32 -> void.
+bartu_fancu gl glDisableVertexAttribArray u32 -> void.
+bartu_fancu gl glVertexAttribPointer u32 i32 u32 i32 i32 u64 -> void.
+
+bartu_fancu gl glGetUniformLocation u32 str -> i32.
+bartu_fancu gl glUniform1i i32 i32 -> void.
+bartu_fancu gl glUniform1f i32 f32 -> void.
+bartu_fancu gl glUniform2f i32 f32 f32 -> void.
+bartu_fancu gl glUniform3f i32 f32 f32 f32 -> void.
+bartu_fancu gl glUniform4f i32 f32 f32 f32 f32 -> void.
+bartu_fancu gl glUniformMatrix4fv i32 i32 i32 ptr -> void.
+
+bartu_fancu gl glDrawArrays u32 i32 i32 -> void.
+bartu_fancu gl glDrawElements u32 i32 u32 u64 -> void.
+
+# Pure JBO convenience helpers
+fancu .buffer .create() u32 gasnu
+    out = ffi_alloc(4).
+    glGenBuffers(1, out).
+    id = ffi_read_i32(out, 0).
+    ffi_free(out).
+    xruti id.
+fanmo fancu.
+
+fancu .buffer .destroy(buf) noda gasnu
+    in_buf = ffi_alloc(4).
+    ffi_write_i32(in_buf, 0, buf).
+    glDeleteBuffers(1, in_buf).
+    ffi_free(in_buf).
+fanmo fancu.
+
+fancu .shader .source(shader, src) noda gasnu
+    str_ptr = ffi_alloc(8).
+    ffi_write_str(str_ptr, 0, src).
+    glShaderSource(shader, 1, str_ptr, null).
+    ffi_free(str_ptr).
+fanmo fancu.
+
+fancu .shader .compile .ok(shader) i32 gasnu
+    out = ffi_alloc(4).
+    glGetShaderiv(shader, 35713, out).
+    ok = ffi_read_i32(out, 0).
+    ffi_free(out).
+    xruti ok.
+fanmo fancu.
+
+fancu .program .link .ok(program) i32 gasnu
+    out = ffi_alloc(4).
+    glGetProgramiv(program, 35714, out).
+    ok = ffi_read_i32(out, 0).
+    ffi_free(out).
+    xruti ok.
+fanmo fancu.

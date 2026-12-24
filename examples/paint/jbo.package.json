@@ -1,0 +1,14 @@
+{
+  "name": "paint",
+  "author": "sam@samuel-meyers.com",
+  "version": "0.1.0",
+  "outputs": [
+    {
+      "name": "paint",
+      "type": "script",
+      "sources": [
+        "main.jbo"
+      ]
+    }
+  ]
+}

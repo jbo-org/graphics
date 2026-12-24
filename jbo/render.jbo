@@ -1,0 +1,22 @@
+girzu .jbogl .render.
+
+fancu .target(tex) u32 gasnu
+    slot = ffi_alloc(4).
+    glGenFramebuffers(1, slot).
+    fb = ffi_read_i32(slot, 0).
+    ffi_free(slot).
+    glBindFramebuffer(36160, fb).
+    glFramebufferTexture2D(36160, 36064, 3553, tex, 0).
+    xruti fb.
+fanmo fancu.
+
+fancu .destroy(fb) noda gasnu
+    slot = ffi_alloc(4).
+    ffi_write_i32(slot, 0, fb).
+    glDeleteFramebuffers(1, slot).
+    ffi_free(slot).
+fanmo fancu.
+
+fancu .read(w, h, pixels) noda gasnu
+    glReadPixels(0, 0, w, h, 6408, 5121, pixels).
+fanmo fancu.

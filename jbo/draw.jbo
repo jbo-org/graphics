@@ -1,0 +1,51 @@
+girzu .jbogl .draw.
+
+# Four interleaved floats per vertex. Convert top-left pixels in the shader.
+fancu .vertex(data, offset, x, y, u, v) noda gasnu
+    ffi_write_f32(data, offset, x).
+    ffi_write_f32(data, offset + 4, y).
+    ffi_write_f32(data, offset + 8, u).
+    ffi_write_f32(data, offset + 12, v).
+fanmo fancu.
+
+fancu .sprite(data, index, x, y, w, h, u, v, duv, dv) noda gasnu
+    i = index * 96.
+    .jbogl .draw .vertex(data, i, x, y, u, v).
+    .jbogl .draw .vertex(data, i + 16, x, y + h, u, v + dv).
+    .jbogl .draw .vertex(data, i + 32, x + w, y, u + duv, v).
+    .jbogl .draw .vertex(data, i + 48, x + w, y, u + duv, v).
+    .jbogl .draw .vertex(data, i + 64, x, y + h, u, v + dv).
+    .jbogl .draw .vertex(data, i + 80, x + w, y + h, u + duv, v + dv).
+fanmo fancu.
+
+fancu .program() u32 gasnu
+    vs = .jbogl .shader .compile(35633, "attribute vec4 point; uniform vec2 screen; varying vec2 uv; void main(){uv=point.zw; gl_Position=vec4(point.xy/screen*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);}").
+    fs = .jbogl .shader .compile(35632, "#ifdef GL_ES\nprecision mediump float;\n#endif\nvarying vec2 uv; uniform sampler2D image; void main(){gl_FragColor=texture2D(image,uv);}").
+    xruti .jbogl .shader .link(vs, fs).
+fanmo fancu.
+
+fancu .flush(prog, vbo, tex, w, h, count) noda gasnu
+    glUseProgram(prog).
+    glActiveTexture(33984).
+    glBindTexture(3553, tex).
+    glUniform2f(glGetUniformLocation(prog, "screen"), w, h).
+    glBindBuffer(34962, vbo).
+    attr = glGetAttribLocation(prog, "point").
+    glEnableVertexAttribArray(attr).
+    glVertexAttribPointer(attr, 4, 5126, 0, 16, 0).
+    glDrawArrays(4, 0, count * 6).
+    glDisableVertexAttribArray(attr).
+fanmo fancu.
+
+fancu .animated() u32 gasnu
+    vs = .jbogl .shader .compile(35633, "attribute vec4 point; uniform float clock; uniform vec2 screen; varying vec2 uv; void main(){uv=point.zw; gl_Position=vec4((point.xy+vec2(0.,10.+8.*sin(clock*3.+floor(point.x/15.)*.24)))/screen*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);}").
+    fs = .jbogl .shader .compile(35632, "#ifdef GL_ES\nprecision mediump float;\n#endif\nvarying vec2 uv; uniform sampler2D image; void main(){gl_FragColor=texture2D(image,uv);}").
+    xruti .jbogl .shader .link(vs, fs).
+fanmo fancu.
+
+fancu .surface() u32 gasnu
+    vs = .jbogl .shader .compile(35633, "attribute vec4 point; uniform vec2 screen; varying vec2 uv; void main(){uv=point.zw; gl_Position=vec4(point.xy/screen*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);}").
+    fs = .jbogl .shader .compile(35632, "#ifdef GL_ES\nprecision mediump float;\n#endif\nvarying vec2 uv; uniform sampler2D image; void main(){gl_FragColor=texture2D(image,uv).bgra;}").
+    xruti .jbogl .shader .link(vs, fs).
+fanmo fancu.
+

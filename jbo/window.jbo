@@ -1,0 +1,43 @@
+girzu .jbogl .window.
+cpacu_sorcu glfw "libglfw.so.3".
+bartu_fancu glfw glfwInit -> i32.
+bartu_fancu glfw glfwTerminate -> void.
+bartu_fancu glfw glfwWindowHint i32 i32 -> void.
+bartu_fancu glfw glfwCreateWindow i32 i32 str ptr ptr -> ptr.
+bartu_fancu glfw glfwDestroyWindow ptr -> void.
+bartu_fancu glfw glfwMakeContextCurrent ptr -> void.
+bartu_fancu glfw glfwSwapInterval i32 -> void.
+bartu_fancu glfw glfwWindowShouldClose ptr -> i32.
+bartu_fancu glfw glfwSetWindowShouldClose ptr i32 -> void.
+bartu_fancu glfw glfwSwapBuffers ptr -> void.
+bartu_fancu glfw glfwPollEvents -> void.
+bartu_fancu glfw glfwGetFramebufferSize ptr ptr ptr -> void.
+bartu_fancu glfw glfwSetWindowSize ptr i32 i32 -> void.
+bartu_fancu glfw glfwSetWindowTitle ptr str -> void.
+
+fancu .open(w, h, title) ptr gasnu
+    glfwWindowHint(139266, 3).
+    glfwWindowHint(139267, 3).
+    glfwWindowHint(139272, 204801).
+    win = glfwCreateWindow(w, h, title, null, null).
+    xruti win.
+fanmo fancu.
+
+fancu .present(win) noda gasnu
+    glfwSwapBuffers(win).
+    glfwPollEvents().
+fanmo fancu.
+
+fancu .resize .viewport(win, width, height) noda gasnu
+    glfwGetFramebufferSize(win, width, height).
+    glViewport(0, 0, ffi_read_i32(width, 0), ffi_read_i32(height, 0)).
+fanmo fancu.
+
+fancu .open .es(w, h, title) ptr gasnu
+    glfwWindowHint(139265, 196610).
+    glfwWindowHint(139275, 221186).
+    glfwWindowHint(139266, 2).
+    glfwWindowHint(139267, 0).
+    glfwWindowHint(139272, 0).
+    xruti glfwCreateWindow(w, h, title, null, null).
+fanmo fancu.

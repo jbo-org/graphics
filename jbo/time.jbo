@@ -1,0 +1,6 @@
+girzu .jbogl .time.
+bartu_fancu glfw glfwGetTime -> f64.
+
+fancu .elapsed(start) f64 gasnu
+    xruti glfwGetTime() - start.
+fanmo fancu.

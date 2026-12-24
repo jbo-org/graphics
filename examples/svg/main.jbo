@@ -1,0 +1,85 @@
+sarcu_girzu github.com/SamSoupSauce/jbogl.
+sarcu_girzu github.com/SamSoupSauce/jbogl assets.
+pilno .jbogl .window.
+ready = glfwInit().
+ganai ready gi
+    win = .open .es(960, 600, "SVG Studio | Click to select the peak").
+    ganai win != null gi
+        glfwMakeContextCurrent(win).
+        glfwSwapInterval(1).
+        width = ffi_alloc(4).
+        height = ffi_alloc(4).
+        mx = ffi_alloc(8).
+        my = ffi_alloc(8).
+        surface = .jbogl .image .surface(960,600).
+        cr = cairo_create(surface).
+        batch = .jbogl .buffer .create().
+        quad = ffi_alloc(96).
+        .jbogl .draw .sprite(quad,0,0,0,960,600,0,0,1,1).
+        .jbogl .buffer .upload(batch,96,quad,35044).
+        ffi_free(quad).
+        prog = .jbogl .draw .surface().
+        tex = .jbogl .texture .create(960,600,null).
+        doc = .jbogl .svg .load("art.svg").
+        rect = .jbogl .svg .viewport(160,100,640,400).
+        bounds = ffi_alloc(32).
+        ok = rsvg_handle_get_geometry_for_layer(doc,"#peak",rect,bounds,null,null).
+        selected = 0.
+        cabna glfwWindowShouldClose(win) == 0 gasnu
+            .resize .viewport(win, width, height).
+            glfwGetCursorPos(win, mx, my).
+            x = ffi_read_f64(mx, 0).
+            y = ffi_read_f64(my, 0).
+            t = glfwGetTime().
+            glClearColor(0.025, 0.045, 0.09, 1).
+            glClear(16640).
+            cairo_set_source_rgba(cr,0.03,0.06,0.12,1).
+            cairo_paint(cr).
+            ganai glfwGetMouseButton(win,0) gi
+                selected = 0.
+                ganai x >= ffi_read_f64(bounds,0) gi
+                    ganai x <= ffi_read_f64(bounds,0) + ffi_read_f64(bounds,16) gi
+                        ganai y >= ffi_read_f64(bounds,8) gi
+                            ganai y <= ffi_read_f64(bounds,8) + ffi_read_f64(bounds,24) gi
+                                selected = 1.
+                            fanmo ganai.
+                        fanmo ganai.
+                    fanmo ganai.
+                fanmo ganai.
+            fanmo ganai.
+            ok = rsvg_handle_render_layer(doc,cr,"#peak",rect,null).
+            ganai selected gi
+                cairo_rectangle(cr,ffi_read_f64(bounds,0),ffi_read_f64(bounds,8),ffi_read_f64(bounds,16),ffi_read_f64(bounds,24)).
+                cairo_set_source_rgba(cr,1,1,1,1).
+                cairo_stroke(cr).
+            fanmo ganai.
+            cairo_save(cr).
+            cairo_translate(cr,628,162).
+            cairo_rotate(cr,t).
+            cairo_translate(cr,-628,-142).
+            ok = rsvg_handle_render_layer(doc,cr,"#sun",rect,null).
+            cairo_restore(cr).
+            .jbogl .texture .update(tex,0,0,960,600,.jbogl .image .pixels(surface)).
+            glEnable(3042).
+            glBlendFunc(1,771).
+            .jbogl .draw .flush(prog,batch,tex,960,600,1).
+            glDisable(3042).
+            glfwSetWindowShouldClose(win, glfwGetKey(win, 256)).
+            .present(win).
+        fanmo cabna.
+        ffi_free(bounds).
+        ffi_free(rect).
+        g_object_unref(doc).
+        .jbogl .buffer .destroy(batch).
+        .jbogl .texture .destroy(tex).
+        glDeleteProgram(prog).
+        cairo_destroy(cr).
+        cairo_surface_destroy(surface).
+        ffi_free(mx).
+        ffi_free(my).
+        ffi_free(width).
+        ffi_free(height).
+        glfwDestroyWindow(win).
+    fanmo ganai.
+    glfwTerminate().
+fanmo ganai.

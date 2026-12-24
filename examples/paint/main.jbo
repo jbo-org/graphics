@@ -1,0 +1,73 @@
+sarcu_girzu github.com/SamSoupSauce/jbogl.
+sarcu_girzu github.com/SamSoupSauce/jbogl assets.
+pilno .jbogl .window.
+ready = glfwInit().
+ganai ready gi
+    win = .open .es(960, 600, "Paint | Drag the circle, right click to change its radius").
+    ganai win != null gi
+        glfwMakeContextCurrent(win).
+        glfwSwapInterval(1).
+        width = ffi_alloc(4).
+        height = ffi_alloc(4).
+        mx = ffi_alloc(8).
+        my = ffi_alloc(8).
+        surface = .jbogl .image .surface(960,600).
+        cr = cairo_create(surface).
+        batch = .jbogl .buffer .create().
+        quad = ffi_alloc(96).
+        .jbogl .draw .sprite(quad,0,0,0,960,600,0,0,1,1).
+        .jbogl .buffer .upload(batch,96,quad,35044).
+        ffi_free(quad).
+        prog = .jbogl .draw .surface().
+        tex = .jbogl .texture .create(960,600,null).
+        cx = 480.
+        cy = 300.
+        radius = 85.
+        drag = 0.
+        cabna glfwWindowShouldClose(win) == 0 gasnu
+            .resize .viewport(win, width, height).
+            glfwGetCursorPos(win, mx, my).
+            x = ffi_read_f64(mx, 0).
+            y = ffi_read_f64(my, 0).
+            t = glfwGetTime().
+            glClearColor(0.025, 0.045, 0.09, 1).
+            glClear(16640).
+            cairo_set_source_rgba(cr,0.03,0.06,0.12,1).
+            cairo_paint(cr).
+            cairo_arc(cr,cx,cy,radius,0,6.2831853).
+            ganai glfwGetMouseButton(win,0) == 0 gi
+                drag = 0.
+            fanmo ganai.
+            ganai glfwGetMouseButton(win,0) * cairo_in_fill(cr,x,y) gi
+                drag = 1.
+            fanmo ganai.
+            ganai drag gi
+                cx = x.
+                cy = y.
+            fanmo ganai.
+            ganai glfwGetMouseButton(win,1) gi
+                radius = 30 + x / 5.
+            fanmo ganai.
+            cairo_set_source_rgba(cr,0.2,0.9,0.7,1).
+            cairo_fill(cr).
+            .jbogl .texture .update(tex,0,0,960,600,.jbogl .image .pixels(surface)).
+            glEnable(3042).
+            glBlendFunc(1,771).
+            .jbogl .draw .flush(prog,batch,tex,960,600,1).
+            glDisable(3042).
+            glfwSetWindowShouldClose(win, glfwGetKey(win, 256)).
+            .present(win).
+        fanmo cabna.
+        .jbogl .buffer .destroy(batch).
+        .jbogl .texture .destroy(tex).
+        glDeleteProgram(prog).
+        cairo_destroy(cr).
+        cairo_surface_destroy(surface).
+        ffi_free(mx).
+        ffi_free(my).
+        ffi_free(width).
+        ffi_free(height).
+        glfwDestroyWindow(win).
+    fanmo ganai.
+    glfwTerminate().
+fanmo ganai.

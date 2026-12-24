@@ -1,0 +1,89 @@
+sarcu_girzu github.com/SamSoupSauce/jbogl.
+sarcu_girzu github.com/SamSoupSauce/jbogl assets.
+require github.com/SamSoupSauce/jbogl desktop.
+pilno .jbogl .window.
+ready = glfwInit().
+ganai ready gi
+    win = .open .es(960, 600, "Input Inspector | Space and left mouse").
+    ganai win != null gi
+        glfwMakeContextCurrent(win).
+        glfwSwapInterval(1).
+        width = ffi_alloc(4).
+        height = ffi_alloc(4).
+        mx = ffi_alloc(8).
+        my = ffi_alloc(8).
+        surface = .jbogl .image .surface(960,600).
+        cr = cairo_create(surface).
+        batch = .jbogl .buffer .create().
+        quad = ffi_alloc(96).
+        .jbogl .draw .sprite(quad,0,0,0,960,600,0,0,1,1).
+        .jbogl .buffer .upload(batch,96,quad,35044).
+        ffi_free(quad).
+        prog = .jbogl .draw .surface().
+        tex = .jbogl .texture .create(960,600,null).
+        events = ffi_alloc(32).
+        axes = ffi_alloc(4).
+        listening = input_listen(win).
+        tx = 0.
+        ty = 0.
+        touch = 0.
+        cabna glfwWindowShouldClose(win) == 0 gasnu
+            .resize .viewport(win, width, height).
+            glfwGetCursorPos(win, mx, my).
+            x = ffi_read_f64(mx, 0).
+            y = ffi_read_f64(my, 0).
+            t = glfwGetTime().
+            glClearColor(0.025, 0.045, 0.09, 1).
+            glClear(16640).
+            cairo_set_source_rgba(cr,0.03,0.06,0.12,1).
+            cairo_paint(cr).
+            cairo_set_source_rgba(cr,0.3,0.8,1,1).
+            cairo_arc(cr,x,y,12+glfwGetMouseButton(win,0)*18,0,6.2831853).
+            cairo_fill(cr).
+            cairo_rectangle(cr,40,500,80+glfwGetKey(win,32)*720,30).
+            cairo_fill(cr).
+            cabna input_next(events) > 0 gasnu
+                ganai ffi_read_i32(events,0) == 5 gi
+                    tx = ffi_read_f64(events,16).
+                    ty = ffi_read_f64(events,24).
+                    touch = ffi_read_i32(events,8).
+                fanmo ganai.
+            fanmo cabna.
+            ganai touch == 1 gi
+                cairo_arc(cr,tx,ty,28,0,6.2831853).
+                cairo_fill(cr).
+            fanmo ganai.
+            ganai touch == 2 gi
+                cairo_arc(cr,tx,ty,28,0,6.2831853).
+                cairo_fill(cr).
+            fanmo ganai.
+            ganai glfwJoystickPresent(0) gi
+                stick = glfwGetJoystickAxes(0,axes).
+                ganai ffi_read_i32(axes,0) > 0 gi
+                    cairo_rectangle(cr,460+ffi_read_f32(stick,0)*400,420,40,40).
+                    cairo_fill(cr).
+                fanmo ganai.
+            fanmo ganai.
+            .jbogl .texture .update(tex,0,0,960,600,.jbogl .image .pixels(surface)).
+            glEnable(3042).
+            glBlendFunc(1,771).
+            .jbogl .draw .flush(prog,batch,tex,960,600,1).
+            glDisable(3042).
+            glfwSetWindowShouldClose(win, glfwGetKey(win, 256)).
+            .present(win).
+        fanmo cabna.
+        .jbogl .buffer .destroy(batch).
+        .jbogl .texture .destroy(tex).
+        glDeleteProgram(prog).
+        cairo_destroy(cr).
+        cairo_surface_destroy(surface).
+        ffi_free(events).
+        ffi_free(axes).
+        ffi_free(mx).
+        ffi_free(my).
+        ffi_free(width).
+        ffi_free(height).
+        glfwDestroyWindow(win).
+    fanmo ganai.
+    glfwTerminate().
+fanmo ganai.

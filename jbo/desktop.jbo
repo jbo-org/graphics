@@ -1,0 +1,25 @@
+# Native GLFW extensions, loaded after the core package.
+girzu .jbogl .desktop.
+bartu_fancu glfw glfwGetWindowSize ptr ptr ptr -> void.
+bartu_fancu glfw glfwSetWindowPos ptr i32 i32 -> void.
+bartu_fancu glfw glfwSetWindowIcon ptr i32 ptr -> void.
+bartu_fancu glfw glfwGetPrimaryMonitor -> ptr.
+bartu_fancu glfw glfwGetMonitors ptr -> ptr.
+bartu_fancu glfw glfwGetVideoMode ptr -> ptr.
+bartu_fancu glfw glfwSetWindowMonitor ptr ptr i32 i32 i32 i32 i32 -> void.
+bartu_fancu glfw glfwSetWindowAttrib ptr i32 i32 -> void.
+bartu_fancu glfw glfwGetWindowContentScale ptr ptr ptr -> void.
+bartu_fancu glfw glfwSetInputMode ptr i32 i32 -> void.
+bartu_fancu glfw glfwSetClipboardString ptr str -> void.
+bartu_fancu glfw glfwGetClipboardString ptr -> str.
+bartu_fancu glfw glfwCreateCursor ptr i32 i32 -> ptr.
+bartu_fancu glfw glfwSetCursor ptr ptr -> void.
+bartu_fancu glfw glfwDestroyCursor ptr -> void.
+bartu_fancu glfw glfwJoystickPresent i32 -> i32.
+bartu_fancu glfw glfwJoystickIsGamepad i32 -> i32.
+bartu_fancu glfw glfwGetGamepadState i32 ptr -> i32.
+bartu_fancu glfw glfwGetJoystickAxes i32 ptr -> ptr.
+bartu_fancu glfw glfwGetJoystickButtons i32 ptr -> ptr.
+bartu_fancu gl glGenVertexArrays i32 ptr -> void.
+bartu_fancu gl glBindVertexArray u32 -> void.
+bartu_fancu gl glDeleteVertexArrays i32 ptr -> void.

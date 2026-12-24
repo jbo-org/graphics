@@ -1,0 +1,16 @@
+girzu .jbogl .input.
+bartu_fancu glfw glfwGetKey ptr i32 -> i32.
+bartu_fancu glfw glfwGetCursorPos ptr ptr ptr -> void.
+bartu_fancu glfw glfwGetMouseButton ptr i32 -> i32.
+
+fancu .pressed(previous, current) i32 gasnu
+    xruti current * (1 - previous).
+fanmo fancu.
+
+fancu .released(previous, current) i32 gasnu
+    xruti previous * (1 - current).
+fanmo fancu.
+
+cpacu_sorcu jbo_input "builtin".
+bartu_fancu jbo_input input_listen ptr -> i32.
+bartu_fancu jbo_input input_next ptr -> i32.

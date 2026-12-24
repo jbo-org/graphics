@@ -1,0 +1,59 @@
+sarcu_girzu github.com/SamSoupSauce/jbogl.
+sarcu_girzu github.com/SamSoupSauce/jbogl assets.
+pilno .jbogl .window.
+ready = glfwInit().
+ganai ready gi
+    win = .open .es(960, 600, "Typography Gallery").
+    ganai win != null gi
+        glfwMakeContextCurrent(win).
+        glfwSwapInterval(1).
+        width = ffi_alloc(4).
+        height = ffi_alloc(4).
+        mx = ffi_alloc(8).
+        my = ffi_alloc(8).
+        surface = .jbogl .image .surface(960,600).
+        cr = cairo_create(surface).
+        batch = .jbogl .buffer .create().
+        quad = ffi_alloc(96).
+        .jbogl .draw .sprite(quad,0,0,0,960,600,0,0,1,1).
+        .jbogl .buffer .upload(batch,96,quad,35044).
+        ffi_free(quad).
+        prog = .jbogl .draw .surface().
+        tex = .jbogl .texture .create(960,600,null).
+        run = .jbogl .font .layout(cr,"Sans Bold 40","Writing systems",860).
+        cairo_set_source_rgba(cr,0.85,0.96,1,1).
+        .jbogl .font .draw(cr,run,50,50).
+        g_object_unref(run).
+        run = .jbogl .font .layout(cr,"Serif 34","office   ffi   fi   fl   AV   To\nΚαλημέρα κόσμε\nمرحبا بالعالم   שלום עולם\nПривет, мир",860).
+        cairo_set_source_rgba(cr,0.85,0.96,1,1).
+        .jbogl .font .draw(cr,run,50,180).
+        g_object_unref(run).
+        .jbogl .texture .update(tex,0,0,960,600,.jbogl .image .pixels(surface)).
+        cabna glfwWindowShouldClose(win) == 0 gasnu
+            .resize .viewport(win, width, height).
+            glfwGetCursorPos(win, mx, my).
+            x = ffi_read_f64(mx, 0).
+            y = ffi_read_f64(my, 0).
+            t = glfwGetTime().
+            glClearColor(0.025, 0.045, 0.09, 1).
+            glClear(16640).
+            glEnable(3042).
+            glBlendFunc(1,771).
+            .jbogl .draw .flush(prog,batch,tex,960,600,1).
+            glDisable(3042).
+            glfwSetWindowShouldClose(win, glfwGetKey(win, 256)).
+            .present(win).
+        fanmo cabna.
+        .jbogl .buffer .destroy(batch).
+        .jbogl .texture .destroy(tex).
+        glDeleteProgram(prog).
+        cairo_destroy(cr).
+        cairo_surface_destroy(surface).
+        ffi_free(mx).
+        ffi_free(my).
+        ffi_free(width).
+        ffi_free(height).
+        glfwDestroyWindow(win).
+    fanmo ganai.
+    glfwTerminate().
+fanmo ganai.

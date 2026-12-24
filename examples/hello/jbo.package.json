@@ -1,0 +1,14 @@
+{
+  "name": "hello",
+  "author": "sam@samuel-meyers.com",
+  "version": "0.1.0",
+  "outputs": [
+    {
+      "name": "hello",
+      "type": "script",
+      "sources": [
+        "main.jbo"
+      ]
+    }
+  ]
+}

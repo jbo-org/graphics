@@ -1,0 +1,14 @@
+{
+  "name": "sprites",
+  "author": "sam@samuel-meyers.com",
+  "version": "0.1.0",
+  "outputs": [
+    {
+      "name": "sprites",
+      "type": "script",
+      "sources": [
+        "main.jbo"
+      ]
+    }
+  ]
+}

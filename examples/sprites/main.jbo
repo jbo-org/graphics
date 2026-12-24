@@ -1,0 +1,52 @@
+sarcu_girzu github.com/SamSoupSauce/jbogl.
+pilno .jbogl .window.
+ready = glfwInit().
+ganai ready gi
+    win = .open .es(960, 600, "2048 sprites | One draw call").
+    ganai win != null gi
+        glfwMakeContextCurrent(win).
+        glfwSwapInterval(1).
+        width = ffi_alloc(4).
+        height = ffi_alloc(4).
+        mx = ffi_alloc(8).
+        my = ffi_alloc(8).
+        batch = .jbogl .buffer .create().
+        quads = ffi_alloc(196608).
+        ro row = 0; row < 32; row += 1 gasnu
+            ro col = 0; col < 64; col += 1 gasnu
+                .jbogl .draw .sprite(quads,row*64+col,col*15,row*18,12,12,0,0,1,1).
+            fanmo ro.
+        fanmo ro.
+        .jbogl .buffer .upload(batch,196608,quads,35044).
+        ffi_free(quads).
+        prog = .jbogl .draw .animated().
+        clockloc = glGetUniformLocation(prog,"clock").
+        pixel = ffi_alloc(4).
+        a = ffi_write_i32(pixel,0,-3572641).
+        tex = .jbogl .texture .create(1,1,pixel).
+        ffi_free(pixel).
+        cabna glfwWindowShouldClose(win) == 0 gasnu
+            .resize .viewport(win, width, height).
+            glfwGetCursorPos(win, mx, my).
+            x = ffi_read_f64(mx, 0).
+            y = ffi_read_f64(my, 0).
+            t = glfwGetTime().
+            glClearColor(0.025, 0.045, 0.09, 1).
+            glClear(16640).
+            glUseProgram(prog).
+            glUniform1f(clockloc,t).
+            .jbogl .draw .flush(prog,batch,tex,960,600,2048).
+            glfwSetWindowShouldClose(win, glfwGetKey(win, 256)).
+            .present(win).
+        fanmo cabna.
+        .jbogl .buffer .destroy(batch).
+        .jbogl .texture .destroy(tex).
+        glDeleteProgram(prog).
+        ffi_free(mx).
+        ffi_free(my).
+        ffi_free(width).
+        ffi_free(height).
+        glfwDestroyWindow(win).
+    fanmo ganai.
+    glfwTerminate().
+fanmo ganai.

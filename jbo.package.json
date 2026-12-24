@@ -1,0 +1,73 @@
+{
+  "name": "jbogl",
+  "author": "sam@samuel-meyers.com",
+  "version": "0.0.1",
+  "description": "100% pure JBO cross-platform OpenGL interface (Desktop GL 3.3 Core / GLES 2.0 / WebGL 1.0)",
+  "outputs": [
+    {
+      "name": "jbogl",
+      "type": "library",
+      "sources": [
+        "jbo/jbogl.jbo",
+        "jbo/gl.jbo",
+        "jbo/window.jbo",
+        "jbo/input.jbo",
+        "jbo/time.jbo",
+        "jbo/texture.jbo",
+        "jbo/render.jbo",
+        "jbo/shader.jbo",
+        "jbo/buffer.jbo",
+        "jbo/draw.jbo",
+        "jbo/math.jbo",
+        "jbo/camera.jbo",
+        "jbo/mesh.jbo",
+        "jbo/scene.jbo"
+      ],
+      "c_libs": [
+        "glfw",
+        "GL",
+        "GLESv2",
+        "EGL"
+      ]
+    },
+    {
+      "name": "triangle",
+      "type": "script",
+      "sources": [
+        "examples/triangle/triangle.jbo"
+      ],
+      "c_libs": [
+        "glfw",
+        "GL"
+      ]
+    },
+    {
+      "name": "triangle-gles2",
+      "type": "script",
+      "sources": [
+        "examples/triangle/triangle_gles2.jbo"
+      ],
+      "c_libs": [
+        "glfw",
+        "GLESv2",
+        "EGL"
+      ]
+    },
+    {
+      "name": "assets",
+      "type": "library",
+      "sources": [
+        "jbo/image.jbo",
+        "jbo/font.jbo",
+        "jbo/svg.jbo"
+      ]
+    },
+    {
+      "name": "desktop",
+      "type": "library",
+      "sources": [
+        "jbo/desktop.jbo"
+      ]
+    }
+  ]
+}

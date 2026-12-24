@@ -1,0 +1,106 @@
+# jbogl.scene — High-level Window, Shader, Geometry, and Camera structs & methods in JBO.
+
+girzu .jbogl .scene.
+
+pilno .jbogl.
+pilno .jbogl .math.
+
+# Window abstraction (backed by GLFW3 on desktop)
+stura .window
+    ckaji .width klesi du i32.
+    ckaji .height klesi du i32.
+    ckaji .should_close klesi du i32.
+    ckaji .handle klesi du u64.
+fanmo stura.
+
+fancu .window .init(width, height) i32 gasnu
+    ok = glfwInit().
+    glViewport(0, 0, width, height).
+    xruti ok.
+fanmo fancu.
+
+fancu .window .begin .frame(r, g, b, a) noda gasnu
+    glClearColor(r, g, b, a).
+    glClear(16384).
+fanmo fancu.
+
+fancu .window .resize(width, height) noda gasnu
+    glViewport(0, 0, width, height).
+fanmo fancu.
+
+fancu .window .destroy() noda gasnu
+    glfwTerminate().
+fanmo fancu.
+
+# Shader program abstraction
+stura .shader .program
+    ckaji .vert_id klesi du u32.
+    ckaji .frag_id klesi du u32.
+    ckaji .program_id klesi du u32.
+fanmo stura.
+
+fancu .shader .program .create() u32 gasnu
+    xruti glCreateProgram().
+fanmo fancu.
+
+fancu .shader .program .use(prog) noda gasnu
+    glUseProgram(prog).
+fanmo fancu.
+
+fancu .shader .program .destroy(prog) noda gasnu
+    glDeleteProgram(prog).
+fanmo fancu.
+
+# Geometry (VAO/VBO + vertex count/stride) abstraction
+stura .geometry
+    ckaji .vao klesi du u32.
+    ckaji .vbo klesi du u32.
+    ckaji .vertex_count klesi du i32.
+    ckaji .stride klesi du i32.
+    ckaji .mode klesi du u32.
+fanmo stura.
+
+fancu .geometry .create() u32 gasnu
+    xruti .jbogl .buffer .create().
+fanmo fancu.
+
+fancu .geometry .bind(buf) noda gasnu
+    glBindBuffer(34962, buf).
+fanmo fancu.
+
+fancu .geometry .draw(mode, count) noda gasnu
+    glDrawArrays(mode, 0, count).
+fanmo fancu.
+
+fancu .geometry .destroy(buf) noda gasnu
+    .jbogl .buffer .destroy(buf).
+fanmo fancu.
+
+# Camera abstraction (position, target, up, projection params)
+stura .camera
+    ckaji .pos_x klesi du f32.
+    ckaji .pos_y klesi du f32.
+    ckaji .pos_z klesi du f32.
+    ckaji .target_x klesi du f32.
+    ckaji .target_y klesi du f32.
+    ckaji .target_z klesi du f32.
+    ckaji .up_x klesi du f32.
+    ckaji .up_y klesi du f32.
+    ckaji .up_z klesi du f32.
+    ckaji .fov klesi du f32.
+    ckaji .aspect klesi du f32.
+    ckaji .near klesi du f32.
+    ckaji .far klesi du f32.
+fanmo stura.
+
+# Mesh/Renderable pairing Geometry + Shader program
+stura .renderable
+    ckaji .geometry_id klesi du u32.
+    ckaji .program_id klesi du u32.
+    ckaji .vertex_count klesi du i32.
+fanmo stura.
+
+fancu .renderable .draw(program_id, vertex_count) noda gasnu
+    glUseProgram(program_id).
+    glDrawArrays(4, 0, vertex_count).
+fanmo fancu.

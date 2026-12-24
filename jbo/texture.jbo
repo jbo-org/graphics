@@ -1,0 +1,28 @@
+girzu .jbogl .texture.
+
+# RGBA8 tightly packed. Null pixels allocate storage for a render target.
+fancu .create(w, h, pixels) u32 gasnu
+    slot = ffi_alloc(4).
+    glGenTextures(1, slot).
+    tex = ffi_read_i32(slot, 0).
+    ffi_free(slot).
+    glBindTexture(3553, tex).
+    glTexParameteri(3553, 10241, 9729).
+    glTexParameteri(3553, 10240, 9729).
+    glTexParameteri(3553, 10242, 33071).
+    glTexParameteri(3553, 10243, 33071).
+    glTexImage2D(3553, 0, 6408, w, h, 0, 6408, 5121, pixels).
+    xruti tex.
+fanmo fancu.
+
+fancu .update(tex, x, y, w, h, pixels) noda gasnu
+    glBindTexture(3553, tex).
+    glTexSubImage2D(3553, 0, x, y, w, h, 6408, 5121, pixels).
+fanmo fancu.
+
+fancu .destroy(tex) noda gasnu
+    slot = ffi_alloc(4).
+    ffi_write_i32(slot, 0, tex).
+    glDeleteTextures(1, slot).
+    ffi_free(slot).
+fanmo fancu.

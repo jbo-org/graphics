@@ -1,0 +1,155 @@
+# 100% Pure JBO Triangle App — OpenGL ES 2.0 / EGL / WebGL 1.0 (Zero C Files)
+# Calls libglfw.so.3 and libGLESv2.so.2 directly via jbocc FFI (or built-in WebGL shim).
+# Requires jbocc ticket 0014 (ffi_write_str + built-in WebGL gl/gles2 shim).
+#
+# Run with:
+#   ../jbocc/build/jbocc --run examples/triangle/triangle_gles2.jbo
+
+sarcu_girzu github.com/SamSoupSauce/jbogl.
+
+cpacu_sorcu gles2 "libGLESv2.so.2".
+
+# GLFW3 bindings
+bartu_fancu glfw glfwInit -> i32.
+bartu_fancu glfw glfwTerminate -> void.
+bartu_fancu glfw glfwWindowHint i32 i32 -> void.
+bartu_fancu glfw glfwCreateWindow i32 i32 str ptr ptr -> ptr.
+bartu_fancu glfw glfwDestroyWindow ptr -> void.
+bartu_fancu glfw glfwMakeContextCurrent ptr -> void.
+bartu_fancu glfw glfwSwapInterval i32 -> void.
+bartu_fancu glfw glfwWindowShouldClose ptr -> i32.
+bartu_fancu glfw glfwSwapBuffers ptr -> void.
+bartu_fancu glfw glfwPollEvents -> void.
+
+# Direct OpenGL ES 2.0 bindings (zero libjbogl.so)
+bartu_fancu gles2 glViewport i32 i32 i32 i32 -> void.
+bartu_fancu gles2 glClearColor f32 f32 f32 f32 -> void.
+bartu_fancu gles2 glClear u32 -> void.
+bartu_fancu gles2 glGenBuffers i32 ptr -> void.
+bartu_fancu gles2 glDeleteBuffers i32 ptr -> void.
+bartu_fancu gles2 glBindBuffer u32 u32 -> void.
+bartu_fancu gles2 glBufferData u32 i64 ptr u32 -> void.
+bartu_fancu gles2 glCreateShader u32 -> u32.
+bartu_fancu gles2 glDeleteShader u32 -> void.
+bartu_fancu gles2 glShaderSource u32 i32 ptr ptr -> void.
+bartu_fancu gles2 glCompileShader u32 -> void.
+bartu_fancu gles2 glGetShaderiv u32 u32 ptr -> void.
+bartu_fancu gles2 glCreateProgram -> u32.
+bartu_fancu gles2 glDeleteProgram u32 -> void.
+bartu_fancu gles2 glAttachShader u32 u32 -> void.
+bartu_fancu gles2 glLinkProgram u32 -> void.
+bartu_fancu gles2 glUseProgram u32 -> void.
+bartu_fancu gles2 glGetProgramiv u32 u32 ptr -> void.
+bartu_fancu gles2 glGetAttribLocation u32 str -> i32.
+bartu_fancu gles2 glEnableVertexAttribArray u32 -> void.
+bartu_fancu gles2 glVertexAttribPointer u32 i32 u32 i32 i32 u64 -> void.
+bartu_fancu gles2 glDrawArrays u32 i32 i32 -> void.
+
+# GLFW OpenGL ES 2.0 hints
+GLFW_CLIENT_API = 139265.
+GLFW_OPENGL_ES_API = 196610.
+GLFW_CONTEXT_CREATION_API = 139275.
+GLFW_EGL_CONTEXT_API = 221186.
+GLFW_CONTEXT_VERSION_MAJOR = 139266.
+GLFW_CONTEXT_VERSION_MINOR = 139267.
+
+GL_COLOR_BUFFER_BIT = 16384.
+GL_TRIANGLES = 4.
+GL_ARRAY_BUFFER = 34962.
+GL_STATIC_DRAW = 35044.
+GL_FLOAT = 5126.
+GL_VERTEX_SHADER = 35633.
+GL_FRAGMENT_SHADER = 35632.
+GL_COMPILE_STATUS = 35713.
+GL_LINK_STATUS = 35714.
+
+ok = glfwInit().
+glfwWindowHint(GLFW_CLIENT_API, GLFW_OPENGL_ES_API).
+glfwWindowHint(GLFW_CONTEXT_CREATION_API, GLFW_EGL_CONTEXT_API).
+glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 2).
+glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 0).
+
+win = glfwCreateWindow(800, 600, "jbogl - 100% Pure JBO Triangle (GLES2 / Zero C)", null, null).
+glfwMakeContextCurrent(win).
+glfwSwapInterval(1).
+glViewport(0, 0, 800, 600).
+
+src_buf = ffi_alloc(8).
+status_buf = ffi_alloc(4).
+
+vs = glCreateShader(GL_VERTEX_SHADER).
+ffi_write_str(src_buf, 0, "attribute vec3 aPos;\nattribute vec3 aColor;\nvarying vec3 vColor;\nvoid main() {\n    vColor = aColor;\n    gl_Position = vec4(aPos, 1.0);\n}\n").
+glShaderSource(vs, 1, src_buf, null).
+glCompileShader(vs).
+glGetShaderiv(vs, GL_COMPILE_STATUS, status_buf).
+vs_ok = ffi_read_i32(status_buf, 0).
+
+fs = glCreateShader(GL_FRAGMENT_SHADER).
+ffi_write_str(src_buf, 0, "precision mediump float;\nvarying vec3 vColor;\nvoid main() {\n    gl_FragColor = vec4(vColor, 1.0);\n}\n").
+glShaderSource(fs, 1, src_buf, null).
+glCompileShader(fs).
+glGetShaderiv(fs, GL_COMPILE_STATUS, status_buf).
+fs_ok = ffi_read_i32(status_buf, 0).
+
+prog = glCreateProgram().
+glAttachShader(prog, vs).
+glAttachShader(prog, fs).
+glLinkProgram(prog).
+glGetProgramiv(prog, GL_LINK_STATUS, status_buf).
+link_ok = ffi_read_i32(status_buf, 0).
+glDeleteShader(vs).
+glDeleteShader(fs).
+glUseProgram(prog).
+
+ffi_free(src_buf).
+ffi_free(status_buf).
+
+verts = ffi_alloc(72).
+ffi_write_f32(verts, 0, 0.0).
+ffi_write_f32(verts, 4, 0.6).
+ffi_write_f32(verts, 8, 0.0).
+ffi_write_f32(verts, 12, 1.0).
+ffi_write_f32(verts, 16, 0.25).
+ffi_write_f32(verts, 20, 0.25).
+ffi_write_f32(verts, 24, -0.6).
+ffi_write_f32(verts, 28, -0.5).
+ffi_write_f32(verts, 32, 0.0).
+ffi_write_f32(verts, 36, 0.25).
+ffi_write_f32(verts, 40, 1.0).
+ffi_write_f32(verts, 44, 0.35).
+ffi_write_f32(verts, 48, 0.6).
+ffi_write_f32(verts, 52, -0.5).
+ffi_write_f32(verts, 56, 0.0).
+ffi_write_f32(verts, 60, 0.25).
+ffi_write_f32(verts, 64, 0.55).
+ffi_write_f32(verts, 68, 1.0).
+
+vbo_buf = ffi_alloc(4).
+glGenBuffers(1, vbo_buf).
+vbo = ffi_read_i32(vbo_buf, 0).
+glBindBuffer(GL_ARRAY_BUFFER, vbo).
+glBufferData(GL_ARRAY_BUFFER, 72, verts, GL_STATIC_DRAW).
+ffi_free(verts).
+
+loc_pos = glGetAttribLocation(prog, "aPos").
+loc_col = glGetAttribLocation(prog, "aColor").
+glEnableVertexAttribArray(loc_pos).
+glVertexAttribPointer(loc_pos, 3, GL_FLOAT, 0, 24, 0).
+glEnableVertexAttribArray(loc_col).
+glVertexAttribPointer(loc_col, 3, GL_FLOAT, 0, 24, 12).
+
+cusku "100% pure JBO GLES2 triangle window opened (zero C).".
+
+cabna glfwWindowShouldClose(win) == 0 gasnu
+    glClearColor(0.1, 0.12, 0.18, 1.0).
+    glClear(GL_COLOR_BUFFER_BIT).
+    glDrawArrays(GL_TRIANGLES, 0, 3).
+    glfwSwapBuffers(win).
+    glfwPollEvents().
+fanmo cabna.
+
+glDeleteBuffers(1, vbo_buf).
+glDeleteProgram(prog).
+ffi_free(vbo_buf).
+glfwDestroyWindow(win).
+glfwTerminate().

@@ -1,0 +1,19 @@
+girzu .jbogl .shader.
+pilno .jbogl.
+
+fancu .compile(kind, text) u32 gasnu
+    shader = glCreateShader(kind).
+    .jbogl .shader .source(shader, text).
+    glCompileShader(shader).
+    xruti shader.
+fanmo fancu.
+
+fancu .link(vertex, fragment) u32 gasnu
+    prog = glCreateProgram().
+    glAttachShader(prog, vertex).
+    glAttachShader(prog, fragment).
+    glLinkProgram(prog).
+    glDeleteShader(vertex).
+    glDeleteShader(fragment).
+    xruti prog.
+fanmo fancu.

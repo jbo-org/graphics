@@ -1,0 +1,23 @@
+sarcu_girzu github.com/SamSoupSauce/jbogl.
+pilno .jbogl .window.
+ready = glfwInit().
+ganai ready gi
+    win = .open(800, 600, "Hello Window").
+    ganai win != null gi
+        glfwMakeContextCurrent(win).
+        glfwSwapInterval(1).
+        width = ffi_alloc(4).
+        height = ffi_alloc(4).
+        cabna glfwWindowShouldClose(win) == 0 gasnu
+            .resize .viewport(win, width, height).
+            glClearColor(0.07, 0.13, 0.22, 1).
+            glClear(16384).
+            glfwSetWindowShouldClose(win, glfwGetKey(win, 256)).
+            .present(win).
+        fanmo cabna.
+        ffi_free(width).
+        ffi_free(height).
+        glfwDestroyWindow(win).
+    fanmo ganai.
+    glfwTerminate().
+fanmo ganai.

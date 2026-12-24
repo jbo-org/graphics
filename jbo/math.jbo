@@ -1,0 +1,49 @@
+# jbogl.math — Portable 2D/3D math structs and operators in JBO.
+
+girzu .jbogl .math.
+
+stura .vec2
+    ckaji .x klesi du f32.
+    ckaji .y klesi du f32.
+fanmo stura.
+
+stura .vec3
+    ckaji .x klesi du f32.
+    ckaji .y klesi du f32.
+    ckaji .z klesi du f32.
+fanmo stura.
+
+stura .vec4
+    ckaji .x klesi du f32.
+    ckaji .y klesi du f32.
+    ckaji .z klesi du f32.
+    ckaji .w klesi du f32.
+fanmo stura.
+
+pamei (a: .vec3) + (b: .vec3) .vec3 gasnu
+    cnino .vec3 res.
+    res.x = a.x + b.x.
+    res.y = a.y + b.y.
+    res.z = a.z + b.z.
+    xruti res.
+fanmo pamei.
+
+pamei (a: .vec3) - (b: .vec3) .vec3 gasnu
+    cnino .vec3 res.
+    res.x = a.x - b.x.
+    res.y = a.y - b.y.
+    res.z = a.z - b.z.
+    xruti res.
+fanmo pamei.
+
+pamei (a: .vec3) ^ (b: .vec3) .vec3 gasnu
+    cnino .vec3 res.
+    res.x = a.y * b.z - a.z * b.y.
+    res.y = a.z * b.x - a.x * b.z.
+    res.z = a.x * b.y - a.y * b.x.
+    xruti res.
+fanmo pamei.
+
+pamei (a: .vec3) * (b: .vec3) f32 gasnu
+    xruti a.x * b.x + a.y * b.y + a.z * b.z.
+fanmo pamei.
