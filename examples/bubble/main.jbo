@@ -26,14 +26,17 @@ ganai ready gi
         mx = ffi_alloc(8).
         my = ffi_alloc(8).
 
-        # Render "Hello world" text into a Cairo surface + GL texture.
+        # Render "Hello world" text centered into a Cairo surface + GL texture.
         tw = 320.
         th = 80.
         surface = cairo_image_surface_create(0, tw, th).
         cr = cairo_create(surface).
         run = .graphics .font .layout(cr, "Sans Bold 28", "Hello world", tw).
+        pango_layout_get_pixel_size(run, width, height).
+        tx = (tw - ffi_read_i32(width, 0)) * 0.5.
+        ty = (th - ffi_read_i32(height, 0)) * 0.5.
         cairo_set_source_rgba(cr, 1.0, 1.0, 1.0, 1.0).
-        .graphics .font .draw(cr, run, 16.0, 20.0).
+        .graphics .font .draw(cr, run, tx, ty).
         cairo_surface_flush(surface).
         tex = .graphics .texture .create(tw, th, cairo_image_surface_get_data(surface)).
 
@@ -79,8 +82,8 @@ ganai ready gi
             # Draw button container background.
             .graphics .container .draw .quad(bx, by, bw, bh, br, bg, bb, 1.0, cprog, vbo, sw, sh, quad).
 
-            # Draw "Hello world" text inside the button.
-            .graphics .draw .sprite(tquad, 0, 180.0, 140.0, 320.0, 80.0, 0.0, 0.0, 1.0, 1.0).
+            # Draw "Hello world" text centered inside the button.
+            .graphics .draw .sprite(tquad, 0, bx + (bw - tw) * 0.5, by + (bh - th) * 0.5, tw * 1.0, th * 1.0, 0.0, 0.0, 1.0, 1.0).
             glBindBuffer(34962, tvbo).
             glBufferData(34962, 96, tquad, 35048).
             .graphics .draw .flush(tprog, tvbo, tex, sw, sh, 1).
