@@ -129,7 +129,7 @@ ganai ready gi
                                     ffi_write_i32(ti, 268, cur - 1).
                                     ffi_write_i32(ti, 272, cur - 1).
                                     dirty = 1.
-                                fanmo ganai. fanmo ganai.
+                                fanmo ganai.
                             fanmo ganai.
 
                             # Left (263) / Right (262) / Home (268) / End (269)
