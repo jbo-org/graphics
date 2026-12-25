@@ -12,7 +12,7 @@ ganai ready gi
         glfwSwapInterval(1).
         glEnable(3042).
         glBlendFunc(770, 771).
-        input_listen(win).
+        has_input = input_listen(win).
 
         cprog = .graphics .container .program().
         tprog = .graphics .draw .surface().
@@ -87,8 +87,8 @@ ganai ready gi
                 fanmo ganai.
             fanmo cabna.
 
-            # Fallback glfwGetKey polling for Space (32), 0-9 (48..57), A-Z (65..90), Backspace (259)
-            ganai ffi_read_i32(ti, 264) == 1 gi
+            # Fallback glfwGetKey polling only when input_listen is unavailable (native binary)
+            ganai has_input == 0 & ffi_read_i32(ti, 264) == 1 gi
                 shift = (glfwGetKey(win, 340) == 1) | (glfwGetKey(win, 344) == 1).
                 k = 32.
                 cabna k <= 90 gasnu
