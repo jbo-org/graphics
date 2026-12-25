@@ -2,14 +2,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Button",
   "type": "object",
-  "required": ["x", "y", "w", "h", "bg", "text"],
+  "required": ["x", "y", "w", "h", "background", "text"],
   "properties": {
     "x": { "type": "number" },
     "y": { "type": "number" },
     "w": { "type": "number" },
     "h": { "type": "number" },
     "radius": { "type": "number", "default": 16.0 },
-    "bg": {
+    "background": {
       "type": "array",
       "items": { "type": "number" },
       "minItems": 4,
