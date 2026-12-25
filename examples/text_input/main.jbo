@@ -79,10 +79,10 @@ ganai ready gi
             fanmo cabna.
 
             ganai dirty == 1 gi
-                cairo_set_operator(cr, 0).
-                cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.0).
-                cairo_paint(cr).
-                cairo_set_operator(cr, 2).
+                cairo_destroy(cr).
+                cairo_surface_destroy(surf).
+                surf = cairo_image_surface_create(0, tw, th).
+                cr = cairo_create(surf).
                 tlen = ffi_read_i32(ti, 256).
                 ganai tlen > 0 gi
                     run = .graphics .font .layout(cr, "Sans 18", ti, tw).
