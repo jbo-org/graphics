@@ -27,6 +27,7 @@ ganai ready gi
         my = ffi_alloc(8).
 
         ti = .graphics .text_input .create().
+        .graphics .text_input .set .focus(ti, 0).
         tw = 420. th = 44.
         surf = cairo_image_surface_create(0, tw, th).
         cr = cairo_create(surf).
@@ -34,6 +35,7 @@ ganai ready gi
 
         dirty = 1.
         cursor_x = 0.0.
+        tick = 0.
         cabna glfwWindowShouldClose(win) == 0 gasnu
             .resize .viewport(win, width, height).
             sw = ffi_read_i32(width, 0) * 1.0.
@@ -108,9 +110,9 @@ ganai ready gi
             glBufferData(34962, 96, tquad, 35048).
             .graphics .draw .flush(tprog, tvbo, tex, sw, sh, 1).
 
+            tick = tick + 1.
             ganai ffi_read_i32(ti, 264) == 1 gi
-                blink = .graphics .time .now() * 2.0.
-                ganai (blink - (blink / 2.0) * 2.0) < 1.0 gi
+                ganai (tick - (tick / 60) * 60) < 30 gi
                     .graphics .container .draw .quad .r(bx + 12.0 + cursor_x, by + 9.0, 2.0, 26.0, 0.1, 0.1, 0.12, 1.0, 0.0, cprog, vbo, sw, sh, quad).
                 fanmo ganai.
             fanmo ganai.
