@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Button",
   "type": "object",
-  "required": ["position", "size", "background", "text"],
+  "required": ["position", "size", "geometry", "text"],
   "properties": {
     "position": {
       "type": "object",
@@ -22,12 +22,24 @@
         "z": { "type": "number" }
       }
     },
-    "radius": { "type": "number", "default": 16.0 },
-    "background": {
+    "geometry": {
       "type": "array",
-      "items": { "type": "number" },
-      "minItems": 4,
-      "maxItems": 4
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type", "fill"],
+        "properties": {
+          "type": { "type": "string", "enum": ["quad", "rounded_quad"] },
+          "corner_radius": { "type": "number", "default": 16.0 },
+          "fill": {
+            "type": "object",
+            "required": ["color"],
+            "properties": {
+              "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$" }
+            }
+          }
+        }
+      }
     },
     "text": {
       "type": "object",
@@ -36,12 +48,7 @@
         "label": { "type": "string" },
         "font": { "type": "string", "default": "Sans Bold 28" },
         "align": { "type": "string", "enum": ["left", "center"], "default": "center" },
-        "color": {
-          "type": "array",
-          "items": { "type": "number" },
-          "minItems": 4,
-          "maxItems": 4
-        }
+        "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$" }
       }
     }
   }
