@@ -36,6 +36,12 @@ ganai ready gi
         dirty = 1.
         cursor_x = 0.0.
         tick = 0.
+        prev_keys = ffi_alloc(128).
+        ki = 0.
+        cabna ki < 128 gasnu
+            ffi_write_u8(prev_keys, ki, 0).
+            ki = ki + 1.
+        fanmo cabna.
         cabna glfwWindowShouldClose(win) == 0 gasnu
             .resize .viewport(win, width, height).
             sw = ffi_read_i32(width, 0) * 1.0.
@@ -80,6 +86,42 @@ ganai ready gi
                     fanmo ganai.
                 fanmo ganai.
             fanmo cabna.
+
+            # Fallback glfwGetKey polling for Space (32), 0-9 (48..57), A-Z (65..90), Backspace (259)
+            ganai ffi_read_i32(ti, 264) == 1 gi
+                shift = (glfwGetKey(win, 340) == 1) | (glfwGetKey(win, 344) == 1).
+                k = 32.
+                cabna k <= 90 gasnu
+                    ganai k == 32 | (k >= 48 & k <= 57) | (k >= 65 & k <= 90) gi
+                        cur = glfwGetKey(win, k).
+                        prv = ffi_read_u8(prev_keys, k).
+                        ganai cur == 1 & prv == 0 gi
+                            ch = k.
+                            ganai k >= 65 & k <= 90 & shift == 0 gi ch = k + 32. fanmo ganai.
+                            tlen = ffi_read_i32(ti, 256).
+                            ganai tlen < 254 gi
+                                ffi_write_u8(ti, tlen, ch).
+                                ffi_write_u8(ti, tlen + 1, 0).
+                                ffi_write_i32(ti, 256, tlen + 1).
+                                dirty = 1.
+                            fanmo ganai.
+                        fanmo ganai.
+                        ffi_write_u8(prev_keys, k, cur).
+                    fanmo ganai.
+                    k = k + 1.
+                fanmo cabna.
+                bs_cur = glfwGetKey(win, 259).
+                bs_prv = ffi_read_u8(prev_keys, 0).
+                ganai bs_cur == 1 & bs_prv == 0 gi
+                    tlen = ffi_read_i32(ti, 256).
+                    ganai tlen > 0 gi
+                        ffi_write_u8(ti, tlen - 1, 0).
+                        ffi_write_i32(ti, 256, tlen - 1).
+                        dirty = 1.
+                    fanmo ganai.
+                fanmo ganai.
+                ffi_write_u8(prev_keys, 0, bs_cur).
+            fanmo ganai.
 
             ganai dirty == 1 gi
                 cairo_destroy(cr).
