@@ -81,8 +81,8 @@ fancu .free(n) noda gasnu
 fanmo fancu.
 
 fancu .program() u32 gasnu
-    vs = .graphics .shader .compile(35633, "attribute vec2 pos; uniform vec2 screen; void main(){gl_Position=vec4(pos/screen*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);}").
-    fs = .graphics .shader .compile(35632, "#ifdef GL_ES\nprecision mediump float;\n#endif\nuniform vec4 color; void main(){gl_FragColor=color;}").
+    vs = .graphics .shader .compile(35633, "attribute vec2 pos; uniform vec2 screen; varying vec2 px; void main(){px=pos; gl_Position=vec4(pos/screen*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);}").
+    fs = .graphics .shader .compile(35632, "#ifdef GL_ES\nprecision mediump float;\n#endif\nvarying vec2 px; uniform vec4 color; uniform vec4 rect; uniform float radius; void main(){vec2 half_sz=rect.zw*0.5; vec2 p=px-(rect.xy+half_sz); vec2 d=abs(p)-half_sz+vec2(radius); float dist=length(max(d,0.0))+min(max(d.x,d.y),0.0)-radius; float alpha=1.0-smoothstep(-1.0,1.0,dist); gl_FragColor=vec4(color.rgb,color.a*alpha);}").
     xruti .graphics .shader .link(vs, fs).
 fanmo fancu.
 
@@ -103,6 +103,8 @@ fancu .draw .quad(x, y, w, h, r, g, b, a, prog, vbo, sw, sh, quad) noda gasnu
     glUseProgram(prog).
     glUniform2f(glGetUniformLocation(prog, "screen"), sw, sh).
     glUniform4f(glGetUniformLocation(prog, "color"), r, g, b, a).
+    glUniform4f(glGetUniformLocation(prog, "rect"), x, y, w, h).
+    glUniform1f(glGetUniformLocation(prog, "radius"), 16.0).
     glBindBuffer(34962, vbo).
     glBufferData(34962, 48, quad, 35048).
     attr = glGetAttribLocation(prog, "pos").
