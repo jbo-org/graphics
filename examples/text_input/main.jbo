@@ -68,6 +68,9 @@ ganai ready gi
                             ffi_write_u8(ti, tlen, cp).
                             ffi_write_u8(ti, tlen + 1, 0).
                             ffi_write_i32(ti, 256, tlen + 1).
+                            ffi_write_i32(ti, 260, tlen + 1).
+                            ffi_write_i32(ti, 268, tlen + 1).
+                            ffi_write_i32(ti, 272, tlen + 1).
                             dirty = 1.
                         fanmo ganai.
                     fanmo ganai.
@@ -225,6 +228,11 @@ ganai ready gi
             glClear(16384).
 
             .graphics .text_input .draw .box(ti, bx, by, bw, bh, cprog, vbo, sw, sh, quad).
+            s0 = ffi_read_i32(ti, 268).
+            s1 = ffi_read_i32(ti, 272).
+            ganai s0 != s1 gi
+                .graphics .container .draw .quad .r(bx + 12.0, by + 8.0, cursor_x, 28.0, 0.20, 0.52, 0.90, 0.30, 3.0, cprog, vbo, sw, sh, quad).
+            fanmo ganai.
             .graphics .draw .sprite(tquad, 0, bx, by, bw, bh, 0.0, 0.0, 1.0, 1.0).
             glBindBuffer(34962, tvbo).
             glBufferData(34962, 96, tquad, 35048).
