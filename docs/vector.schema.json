@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JBO Portable Vector Graphics Format",
+  "type": "object",
+  "required": ["version", "commands"],
+  "properties": {
+    "version": { "type": "string", "const": "1.0" },
+    "units": { "type": "string", "enum": ["px", "norm"], "default": "px" },
+    "stroke_styles": {
+      "type": "object",
+      "description": "Extensible string-keyed stroke/border styles (defaults: none, solid, dotted, dashed, double)",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "pattern": { "type": "array", "items": { "type": "number" } },
+          "cap": { "type": "string", "enum": ["butt", "round", "square"], "default": "butt" },
+          "join": { "type": "string", "enum": ["miter", "round", "bevel"], "default": "miter" },
+          "double": { "type": "boolean", "default": false }
+        }
+      }
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["point", "line", "triangle", "rectangle", "oval", "ellipse", "polygon", "path", "cube"]
+          },
+          "z": { "type": "number", "default": 0.0 },
+          "position": { "$ref": "#/$defs/vec3" },
+          "size": { "$ref": "#/$defs/vec3" },
+          "center": { "$ref": "#/$defs/vec3" },
+          "radii": { "$ref": "#/$defs/vec2" },
+          "from": { "$ref": "#/$defs/vec3" },
+          "to": { "$ref": "#/$defs/vec3" },
+          "rotation": { "$ref": "#/$defs/vec3" },
+          "points": { "type": "array", "items": { "$ref": "#/$defs/vec3" } },
+          "corners": {
+            "type": "object",
+            "properties": {
+              "shape": { "type": "string", "enum": ["sharp", "round"], "default": "sharp" },
+              "radius": { "type": "number", "default": 0.0 }
+            }
+          },
+          "fill": {
+            "type": "object",
+            "required": ["color"],
+            "properties": {
+              "color": { "$ref": "#/$defs/color" }
+            }
+          },
+          "stroke": {
+            "type": "object",
+            "properties": {
+              "style": { "type": "string", "default": "solid" },
+              "width": { "type": "number", "default": 1.0 },
+              "color": { "$ref": "#/$defs/color" }
+            }
+          },
+          "path_ops": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["op"],
+              "properties": {
+                "op": { "type": "string", "enum": ["move_to", "line_to", "quad_to", "cubic_to", "close"] },
+                "args": { "type": "array", "items": { "type": "number" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vec2": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+    },
+    "vec3": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "z": { "type": "number", "default": 0.0 } }
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+    }
+  }
+}
