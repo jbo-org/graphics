@@ -1,4 +1,4 @@
-# Interactive "Hello world" button in a bubble window at 30 FPS.
+# Interactive "Hello world" buttons: rounded+centered (top) and sharp+left-aligned (bottom).
 sarcu_girzu github.com/jbo-org/graphics.
 sarcu_girzu github.com/jbo-org/graphics assets.
 pilno .graphics .window.
@@ -8,7 +8,7 @@ bartu_fancu glfw glfwGetMouseButton ptr i32 -> i32.
 
 ready = glfwInit().
 ganai ready gi
-    win = .open .es(640, 360, "Bubble").
+    win = .open .es(640, 440, "Bubble").
     ganai win != null gi
         glfwMakeContextCurrent(win).
         glfwSwapInterval(1).
@@ -26,23 +26,32 @@ ganai ready gi
         mx = ffi_alloc(8).
         my = ffi_alloc(8).
 
-        # Render "Hello world" text centered into a Cairo surface + GL texture.
         tw = 320.
         th = 80.
-        surface = cairo_image_surface_create(0, tw, th).
-        cr = cairo_create(surface).
-        run = .graphics .font .layout(cr, "Sans Bold 28", "Hello world", tw).
-        pango_layout_get_pixel_size(run, width, height).
-        tx = (tw - ffi_read_i32(width, 0)) * 0.5.
-        ty = (th - ffi_read_i32(height, 0)) * 0.5.
-        cairo_set_source_rgba(cr, 1.0, 1.0, 1.0, 1.0).
-        .graphics .font .draw(cr, run, tx, ty).
-        cairo_surface_flush(surface).
-        tex = .graphics .texture .create(tw, th, cairo_image_surface_get_data(surface)).
+
+        # Texture 1: centered "Hello world"
+        surf1 = cairo_image_surface_create(0, tw, th).
+        cr1 = cairo_create(surf1).
+        run1 = .graphics .font .layout(cr1, "Sans Bold 28", "Hello world", tw).
+        pango_layout_get_pixel_size(run1, width, height).
+        tx1 = (tw - ffi_read_i32(width, 0)) * 0.5.
+        ty1 = (th - ffi_read_i32(height, 0)) * 0.5.
+        cairo_set_source_rgba(cr1, 1.0, 1.0, 1.0, 1.0).
+        .graphics .font .draw(cr1, run1, tx1, ty1).
+        cairo_surface_flush(surf1).
+        tex1 = .graphics .texture .create(tw, th, cairo_image_surface_get_data(surf1)).
+
+        # Texture 2: left-aligned "Hello world"
+        surf2 = cairo_image_surface_create(0, tw, th).
+        cr2 = cairo_create(surf2).
+        run2 = .graphics .font .layout(cr2, "Sans Bold 28", "Hello world", tw).
+        cairo_set_source_rgba(cr2, 1.0, 1.0, 1.0, 1.0).
+        .graphics .font .draw(cr2, run2, 12.0, ty1).
+        cairo_surface_flush(surf2).
+        tex2 = .graphics .texture .create(tw, th, cairo_image_surface_get_data(surf2)).
 
         was_down = 0.
         cabna glfwWindowShouldClose(win) == 0 gasnu
-            t0 = .graphics .time .now().
             .resize .viewport(win, width, height).
             sw = ffi_read_i32(width, 0) * 1.0.
             sh = ffi_read_i32(height, 0) * 1.0.
@@ -53,47 +62,54 @@ ganai ready gi
             down = glfwGetMouseButton(win, 0).
 
             bx = 140.0.
-            by = 110.0.
             bw = 360.0.
-            bh = 140.0.
-            hover = cx >= bx & cx <= (bx + bw) & cy >= by & cy <= (by + bh).
+            bh = 120.0.
+            by1 = 70.0.
+            by2 = 230.0.
 
-            br = 0.18.
-            bg = 0.42.
-            bb = 0.78.
-            ganai hover gi
-                br = 0.25.
-                bg = 0.54.
-                bb = 0.92.
-                ganai down == 1 gi
-                    br = 0.12.
-                    bg = 0.30.
-                    bb = 0.60.
-                fanmo ganai.
-                ganai was_down == 1 & down == 0 gi
-                    cusku "Hello world button clicked!".
-                fanmo ganai.
+            h1 = cx >= bx & cx <= (bx + bw) & cy >= by1 & cy <= (by1 + bh).
+            h2 = cx >= bx & cx <= (bx + bw) & cy >= by2 & cy <= (by2 + bh).
+
+            r1 = 0.18. g1 = 0.42. b1 = 0.78.
+            ganai h1 gi
+                r1 = 0.25. g1 = 0.54. b1 = 0.92.
+                ganai down == 1 gi r1 = 0.12. g1 = 0.30. b1 = 0.60. fanmo ganai.
+                ganai was_down == 1 & down == 0 gi cusku "Rounded button clicked!". fanmo ganai.
+            fanmo ganai.
+
+            r2 = 0.18. g2 = 0.42. b2 = 0.78.
+            ganai h2 gi
+                r2 = 0.25. g2 = 0.54. b2 = 0.92.
+                ganai down == 1 gi r2 = 0.12. g2 = 0.30. b2 = 0.60. fanmo ganai.
+                ganai was_down == 1 & down == 0 gi cusku "Sharp button clicked!". fanmo ganai.
             fanmo ganai.
             was_down = down.
 
             glClearColor(0.08, 0.10, 0.14, 1.0).
             glClear(16384).
 
-            # Draw button container background.
-            .graphics .container .draw .quad(bx, by, bw, bh, br, bg, bb, 1.0, cprog, vbo, sw, sh, quad).
-
-            # Draw "Hello world" text centered inside the button.
-            .graphics .draw .sprite(tquad, 0, bx + (bw - tw) * 0.5, by + (bh - th) * 0.5, tw * 1.0, th * 1.0, 0.0, 0.0, 1.0, 1.0).
+            # Button 1: rounded + centered
+            .graphics .container .draw .quad .r(bx, by1, bw, bh, r1, g1, b1, 1.0, 16.0, cprog, vbo, sw, sh, quad).
+            .graphics .draw .sprite(tquad, 0, bx + (bw - tw) * 0.5, by1 + (bh - th) * 0.5, tw * 1.0, th * 1.0, 0.0, 0.0, 1.0, 1.0).
             glBindBuffer(34962, tvbo).
             glBufferData(34962, 96, tquad, 35048).
-            .graphics .draw .flush(tprog, tvbo, tex, sw, sh, 1).
+            .graphics .draw .flush(tprog, tvbo, tex1, sw, sh, 1).
+
+            # Button 2: sharp + left-aligned
+            .graphics .container .draw .quad .r(bx, by2, bw, bh, r2, g2, b2, 1.0, 0.0, cprog, vbo, sw, sh, quad).
+            .graphics .draw .sprite(tquad, 0, bx + 16.0, by2 + (bh - th) * 0.5, tw * 1.0, th * 1.0, 0.0, 0.0, 1.0, 1.0).
+            glBindBuffer(34962, tvbo).
+            glBufferData(34962, 96, tquad, 35048).
+            .graphics .draw .flush(tprog, tvbo, tex2, sw, sh, 1).
 
             glfwSetWindowShouldClose(win, glfwGetKey(win, 256)).
             .present(win).
         fanmo cabna.
 
-        cairo_destroy(cr).
-        cairo_surface_destroy(surface).
+        cairo_destroy(cr1).
+        cairo_surface_destroy(surf1).
+        cairo_destroy(cr2).
+        cairo_surface_destroy(surf2).
         ffi_free(quad).
         ffi_free(tquad).
         ffi_free(width).
