@@ -86,7 +86,7 @@ fancu .program() u32 gasnu
     xruti .graphics .shader .link(vs, fs).
 fanmo fancu.
 
-fancu .draw .quad(x, y, w, h, r, g, b, a, prog, vbo, sw, sh, quad) noda gasnu
+fancu .draw .quad .r(x, y, w, h, r, g, b, a, radius, prog, vbo, sw, sh, quad) noda gasnu
     ffi_write_f32(quad, 0, x).
     ffi_write_f32(quad, 4, y).
     ffi_write_f32(quad, 8, x).
@@ -104,7 +104,7 @@ fancu .draw .quad(x, y, w, h, r, g, b, a, prog, vbo, sw, sh, quad) noda gasnu
     glUniform2f(glGetUniformLocation(prog, "screen"), sw, sh).
     glUniform4f(glGetUniformLocation(prog, "color"), r, g, b, a).
     glUniform4f(glGetUniformLocation(prog, "rect"), x, y, w, h).
-    glUniform1f(glGetUniformLocation(prog, "radius"), 16.0).
+    glUniform1f(glGetUniformLocation(prog, "radius"), radius).
     glBindBuffer(34962, vbo).
     glBufferData(34962, 48, quad, 35048).
     attr = glGetAttribLocation(prog, "pos").
@@ -112,4 +112,8 @@ fancu .draw .quad(x, y, w, h, r, g, b, a, prog, vbo, sw, sh, quad) noda gasnu
     glVertexAttribPointer(attr, 2, 5126, 0, 8, 0).
     glDrawArrays(4, 0, 6).
     glDisableVertexAttribArray(attr).
+fanmo fancu.
+
+fancu .draw .quad(x, y, w, h, r, g, b, a, prog, vbo, sw, sh, quad) noda gasnu
+    .graphics .container .draw .quad .r(x, y, w, h, r, g, b, a, 16.0, prog, vbo, sw, sh, quad).
 fanmo fancu.
