@@ -131,11 +131,12 @@ ganai ready gi
                 cursor_x = 0.0.
                 tlen = ffi_read_i32(ti, 256).
                 ganai tlen > 0 gi
-                    run = .graphics .font .layout(cr, "Sans 18", ti, tw).
+                    run = .graphics .font .layout(cr, "Sans 14", ti, tw).
                     pango_layout_get_pixel_size(run, width, height).
                     cursor_x = ffi_read_i32(width, 0) * 1.0.
+                    ty = (th - ffi_read_i32(height, 0)) * 0.5.
                     cairo_set_source_rgba(cr, 0.1, 0.1, 0.12, 1.0).
-                    .graphics .font .draw(cr, run, 12.0, 10.0).
+                    .graphics .font .draw(cr, run, 12.0, ty).
                 fanmo ganai.
                 cairo_surface_flush(surf).
                 glBindTexture(3553, tex).
