@@ -29,8 +29,14 @@
         "type": "object",
         "required": ["type", "fill"],
         "properties": {
-          "type": { "type": "string", "enum": ["quad", "rounded_quad"] },
-          "corner_radius": { "type": "number", "default": 16.0 },
+          "type": { "type": "string", "enum": ["quad"] },
+          "corners": {
+            "type": "object",
+            "properties": {
+              "shape": { "type": "string", "enum": ["sharp", "round"], "default": "round" },
+              "radius": { "type": "number", "default": 16.0 }
+            }
+          },
           "fill": {
             "type": "object",
             "required": ["color"],
