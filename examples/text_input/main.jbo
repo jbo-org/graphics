@@ -118,17 +118,19 @@ ganai ready gi
                                     ffi_write_i32(ti, 268, lo).
                                     ffi_write_i32(ti, 272, lo).
                                     dirty = 1.
-                                vau ganai key == 259 & tlen > 0 & cur > 0 gi
-                                    i = cur - 1.
-                                    cabna i < tlen gasnu
-                                        ffi_write_u8(ti, i, ffi_read_u8(ti, i + 1)).
-                                        i = i + 1.
-                                    fanmo cabna.
-                                    ffi_write_i32(ti, 256, tlen - 1).
-                                    ffi_write_i32(ti, 260, cur - 1).
-                                    ffi_write_i32(ti, 268, cur - 1).
-                                    ffi_write_i32(ti, 272, cur - 1).
-                                    dirty = 1.
+                                vau
+                                    ganai key == 259 & tlen > 0 & cur > 0 gi
+                                        i = cur - 1.
+                                        cabna i < tlen gasnu
+                                            ffi_write_u8(ti, i, ffi_read_u8(ti, i + 1)).
+                                            i = i + 1.
+                                        fanmo cabna.
+                                        ffi_write_i32(ti, 256, tlen - 1).
+                                        ffi_write_i32(ti, 260, cur - 1).
+                                        ffi_write_i32(ti, 268, cur - 1).
+                                        ffi_write_i32(ti, 272, cur - 1).
+                                        dirty = 1.
+                                    fanmo ganai.
                                 fanmo ganai.
                             fanmo ganai.
 
