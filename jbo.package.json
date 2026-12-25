@@ -1,7 +1,7 @@
 {
   "name": "graphics",
   "author": "sam@samuel-meyers.com",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "The JBO Graphics Interface: 100% pure JBO cross-platform OpenGL interface (Desktop GL 3.3 Core / GLES 2.0 / WebGL 1.0)",
   "outputs": [
     {
