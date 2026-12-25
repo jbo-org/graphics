@@ -1,0 +1,86 @@
+# Side-by-side Windows XP button: JBO Vector (left) vs SVG (right).
+sarcu_girzu github.com/jbo-org/graphics.
+sarcu_girzu github.com/jbo-org/graphics assets.
+pilno .graphics .window.
+
+bartu_fancu rsvg rsvg_handle_new_from_data ptr u64 ptr -> ptr.
+bartu_fancu rsvg rsvg_handle_render_cairo ptr ptr -> i32.
+
+ready = glfwInit().
+ganai ready gi
+    win = .open .es(460, 180, "XP Button: JBO Vector (left) vs SVG (right)").
+    ganai win != null gi
+        glfwMakeContextCurrent(win).
+        glfwSwapInterval(1).
+        glEnable(3042).
+        glBlendFunc(770, 771).
+
+        cprog = .graphics .container .program().
+        tprog = .graphics .draw .surface().
+        vbo = .graphics .buffer .create().
+        tvbo = .graphics .buffer .create().
+        quad = ffi_alloc(48).
+        tquad = ffi_alloc(96).
+        width = ffi_alloc(4).
+        height = ffi_alloc(4).
+
+        # Left button "OK" text texture
+        tw = 120. th = 36.
+        surf_ok = cairo_image_surface_create(0, tw, th).
+        cr_ok = cairo_create(surf_ok).
+        run_ok = .graphics .font .layout(cr_ok, "Sans 13", "OK", tw).
+        pango_layout_get_pixel_size(run_ok, width, height).
+        tx = (tw - ffi_read_i32(width, 0)) * 0.5.
+        ty = (th - ffi_read_i32(height, 0)) * 0.5.
+        cairo_set_source_rgba(cr_ok, 0.0, 0.0, 0.0, 1.0).
+        .graphics .font .draw(cr_ok, run_ok, tx, ty).
+        cairo_surface_flush(surf_ok).
+        tex_ok = .graphics .texture .create(tw, th, cairo_image_surface_get_data(surf_ok)).
+
+        # Right button: SVG rendered via librsvg -> Cairo -> GL texture
+        rsvg_h = .graphics .svg .load("examples/xp_button/xp.svg").
+        surf_svg = cairo_image_surface_create(0, 140, 56).
+        cr_svg = cairo_create(surf_svg).
+        rsvg_handle_render_cairo(rsvg_h, cr_svg).
+        cairo_surface_flush(surf_svg).
+        tex_svg = .graphics .texture .create(140, 56, cairo_image_surface_get_data(surf_svg)).
+
+        cabna glfwWindowShouldClose(win) == 0 gasnu
+            .resize .viewport(win, width, height).
+            sw = ffi_read_i32(width, 0) * 1.0.
+            sh = ffi_read_i32(height, 0) * 1.0.
+
+            glClearColor(0.92, 0.91, 0.85, 1.0).
+            glClear(16384).
+
+            # Left: JBO Vector XP button (outer border + body + top highlight + OK)
+            .graphics .container .draw .quad .r(58.5, 68.5, 123.0, 39.0, 0.0, 0.235, 0.455, 1.0, 6.0, cprog, vbo, sw, sh, quad).
+            .graphics .container .draw .quad .r(60.0, 70.0, 120.0, 36.0, 0.925, 0.914, 0.847, 1.0, 5.0, cprog, vbo, sw, sh, quad).
+            .graphics .container .draw .quad .r(62.0, 72.0, 116.0, 16.0, 1.0, 1.0, 1.0, 0.53, 3.0, cprog, vbo, sw, sh, quad).
+            .graphics .draw .sprite(tquad, 0, 60.0, 70.0, 120.0, 36.0, 0.0, 0.0, 1.0, 1.0).
+            glBindBuffer(34962, tvbo).
+            glBufferData(34962, 96, tquad, 35048).
+            .graphics .draw .flush(tprog, tvbo, tex_ok, sw, sh, 1).
+
+            # Right: SVG XP button
+            .graphics .draw .sprite(tquad, 0, 260.0, 60.0, 140.0, 56.0, 0.0, 0.0, 1.0, 1.0).
+            glBindBuffer(34962, tvbo).
+            glBufferData(34962, 96, tquad, 35048).
+            .graphics .draw .flush(tprog, tvbo, tex_svg, sw, sh, 1).
+
+            glfwSetWindowShouldClose(win, glfwGetKey(win, 256)).
+            .present(win).
+        fanmo cabna.
+
+        cairo_destroy(cr_ok).
+        cairo_surface_destroy(surf_ok).
+        cairo_destroy(cr_svg).
+        cairo_surface_destroy(surf_svg).
+        ffi_free(quad).
+        ffi_free(tquad).
+        ffi_free(width).
+        ffi_free(height).
+        glfwDestroyWindow(win).
+    fanmo ganai.
+    glfwTerminate().
+fanmo ganai.
