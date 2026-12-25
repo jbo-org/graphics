@@ -56,7 +56,7 @@ ganai ready gi
                 .graphics .text_input .set .focus(ti, inside).
             fanmo ganai.
 
-            cabna input_next(ev) == 1 gasnu
+            cabna input_next(ev) != 0 gasnu
                 etype = ffi_read_i32(ev, 0).
                 focused = ffi_read_i32(ti, 264).
                 ganai focused == 1 gi
@@ -87,8 +87,8 @@ ganai ready gi
                 fanmo ganai.
             fanmo cabna.
 
-            # Fallback glfwGetKey polling for Space (32), 0-9 (48..57), A-Z (65..90), Backspace (259)
-            ganai ffi_read_i32(ti, 264) == 1 gi
+            # Fallback glfwGetKey polling only when input_listen is unavailable (native binary)
+            ganai has_input == 0 & ffi_read_i32(ti, 264) == 1 gi
                 shift = (glfwGetKey(win, 340) == 1) | (glfwGetKey(win, 344) == 1).
                 k = 32.
                 cabna k <= 90 gasnu
