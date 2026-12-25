@@ -1,11 +1,14 @@
-# Bubble window with "Hello world" text at 30 FPS.
+# Interactive "Hello world" button in a bubble window at 30 FPS.
 sarcu_girzu github.com/jbo-org/graphics.
 sarcu_girzu github.com/jbo-org/graphics assets.
 pilno .graphics .window.
 
+bartu_fancu glfw glfwGetCursorPos ptr ptr ptr -> void.
+bartu_fancu glfw glfwGetMouseButton ptr i32 -> i32.
+
 ready = glfwInit().
 ganai ready gi
-    win = .open(640, 360, "Bubble").
+    win = .open .es(640, 360, "Bubble").
     ganai win != null gi
         glfwMakeContextCurrent(win).
         glfwSwapInterval(1).
@@ -20,6 +23,8 @@ ganai ready gi
         tquad = ffi_alloc(96).
         width = ffi_alloc(4).
         height = ffi_alloc(4).
+        mx = ffi_alloc(8).
+        my = ffi_alloc(8).
 
         # Render "Hello world" text into a Cairo surface + GL texture.
         tw = 320.
@@ -32,19 +37,49 @@ ganai ready gi
         cairo_surface_flush(surface).
         tex = .graphics .texture .create(tw, th, cairo_image_surface_get_data(surface)).
 
+        was_down = 0.
         cabna glfwWindowShouldClose(win) == 0 gasnu
             t0 = .graphics .time .now().
             .resize .viewport(win, width, height).
             sw = ffi_read_i32(width, 0) * 1.0.
             sh = ffi_read_i32(height, 0) * 1.0.
 
+            glfwGetCursorPos(win, mx, my).
+            cx = ffi_read_f64(mx, 0).
+            cy = ffi_read_f64(my, 0).
+            down = glfwGetMouseButton(win, 0).
+
+            bx = 140.0.
+            by = 110.0.
+            bw = 360.0.
+            bh = 140.0.
+            hover = cx >= bx & cx <= (bx + bw) & cy >= by & cy <= (by + bh).
+
+            br = 0.18.
+            bg = 0.42.
+            bb = 0.78.
+            ganai hover gi
+                br = 0.25.
+                bg = 0.54.
+                bb = 0.92.
+                ganai down == 1 gi
+                    br = 0.12.
+                    bg = 0.30.
+                    bb = 0.60.
+                fanmo ganai.
+                ganai was_down == 1 & down == 0 gi
+                    cusku "Hello world button clicked!".
+                fanmo ganai.
+            fanmo ganai.
+            was_down = down.
+
             glClearColor(0.08, 0.10, 0.14, 1.0).
             glClear(16384).
 
-            # Draw bubble container background.
-            .graphics .container .draw .quad(140.0, 110.0, 360.0, 140.0, 0.18, 0.42, 0.78, 1.0, cprog, vbo, sw, sh, quad).
+            # Draw button container background.
+            .graphics .container .draw .quad(bx, by, bw, bh, br, bg, bb, 1.0, cprog, vbo, sw, sh, quad).
 
-            # Draw "Hello world" text inside the bubble.
+            # Draw "Hello world" text inside the button.
             .graphics .draw .sprite(tquad, 0, 180.0, 140.0, 320.0, 80.0, 0.0, 0.0, 1.0, 1.0).
             glBindBuffer(34962, tvbo).
             glBufferData(34962, 96, tquad, 35048).
@@ -61,6 +96,8 @@ ganai ready gi
         ffi_free(tquad).
         ffi_free(width).
         ffi_free(height).
+        ffi_free(mx).
+        ffi_free(my).
         glfwDestroyWindow(win).
     fanmo ganai.
     glfwTerminate().

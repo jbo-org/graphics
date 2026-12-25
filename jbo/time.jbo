@@ -13,5 +13,6 @@ fanmo fancu.
 # Cap framerate for low-render-speed loops (e.g. 2D menus).
 fancu .limit(start, fps) noda gasnu
     rem = (1.0 / fps) - (glfwGetTime() - start).
+    rem = (rem + ((rem > 0.0) - (rem < 0.0)) * rem) * 0.5.
     glfwWaitEventsTimeout(rem).
 fanmo fancu.
