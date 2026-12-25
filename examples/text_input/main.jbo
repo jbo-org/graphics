@@ -35,8 +35,6 @@ ganai ready gi
 
         dirty = 1.
         cursor_x = 0.0.
-        sel_x0 = 0.0.
-        sel_x1 = 0.0.
         tick = 0.
         prev_keys = ffi_alloc(128).
         ki = 0.
@@ -182,19 +180,20 @@ ganai ready gi
                                 dirty = 1.
                             fanmo ganai.
                             ganai ctrl == 1 & key == 86 gi
-                                cbp = glfwGetClipboardString(win).
-                                ganai cbp != null gi
-                                    cidx = 0.
-                                    cabna cidx < 254 & ffi_read_u8(cbp, cidx) != 0 & tlen < 254 gasnu
-                                        ffi_write_u8(ti, tlen, ffi_read_u8(cbp, cidx)).
+                                clip = glfwGetClipboardString(win).
+                                ganai clip != null gi
+                                    cbuf = ffi_alloc(256).
+                                    ffi_write_str(cbuf, 0, clip).
+                                    ci = 0.
+                                    cabna ci < 254 & ffi_read_u8(cbuf, ci) != 0 & tlen < 254 gasnu
+                                        ffi_write_u8(ti, tlen, ffi_read_u8(cbuf, ci)).
                                         tlen = tlen + 1.
-                                        cidx = cidx + 1.
+                                        ci = ci + 1.
                                     fanmo cabna.
                                     ffi_write_u8(ti, tlen, 0).
                                     ffi_write_i32(ti, 256, tlen).
                                     ffi_write_i32(ti, 260, tlen).
-                                    ffi_write_i32(ti, 268, tlen).
-                                    ffi_write_i32(ti, 272, tlen).
+                                    ffi_free(cbuf).
                                     dirty = 1.
                                 fanmo ganai.
                             fanmo ganai.
@@ -202,6 +201,42 @@ ganai ready gi
                     fanmo ganai.
                 fanmo ganai.
             fanmo cabna.
+
+            # Fallback glfwGetKey polling only when input_listen is unavailable (native binary)
+            ganai has_input == 0 & ffi_read_i32(ti, 264) == 1 gi
+                shift = (glfwGetKey(win, 340) == 1) | (glfwGetKey(win, 344) == 1).
+                k = 32.
+                cabna k <= 90 gasnu
+                    ganai k == 32 | (k >= 48 & k <= 57) | (k >= 65 & k <= 90) gi
+                        cur = glfwGetKey(win, k).
+                        prv = ffi_read_u8(prev_keys, k).
+                        ganai cur == 1 & prv == 0 gi
+                            ch = k.
+                            ganai k >= 65 & k <= 90 & shift == 0 gi ch = k + 32. fanmo ganai.
+                            tlen = ffi_read_i32(ti, 256).
+                            ganai tlen < 254 gi
+                                ffi_write_u8(ti, tlen, ch).
+                                ffi_write_u8(ti, tlen + 1, 0).
+                                ffi_write_i32(ti, 256, tlen + 1).
+                                dirty = 1.
+                            fanmo ganai.
+                        fanmo ganai.
+                        ffi_write_u8(prev_keys, k, cur).
+                    fanmo ganai.
+                    k = k + 1.
+                fanmo cabna.
+                bs_cur = glfwGetKey(win, 259).
+                bs_prv = ffi_read_u8(prev_keys, 0).
+                ganai bs_cur == 1 & bs_prv == 0 gi
+                    tlen = ffi_read_i32(ti, 256).
+                    ganai tlen > 0 gi
+                        ffi_write_u8(ti, tlen - 1, 0).
+                        ffi_write_i32(ti, 256, tlen - 1).
+                        dirty = 1.
+                    fanmo ganai.
+                fanmo ganai.
+                ffi_write_u8(prev_keys, 0, bs_cur).
+            fanmo ganai.
 
             ganai dirty == 1 gi
                 cairo_destroy(cr).
@@ -232,14 +267,13 @@ ganai ready gi
             s1 = ffi_read_i32(ti, 272).
             ganai s0 != s1 gi
                 tlen = ffi_read_i32(ti, 256).
-                sel_x0 = 0.0.
-                sel_x1 = cursor_x.
+                sx0 = 0.0. sx1 = cursor_x.
                 ganai tlen > 0 gi
-                    sel_x0 = cursor_x * (s0 * 1.0 / tlen).
-                    sel_x1 = cursor_x * (s1 * 1.0 / tlen).
+                    sx0 = cursor_x * (s0 * 1.0 / tlen).
+                    sx1 = cursor_x * (s1 * 1.0 / tlen).
                 fanmo ganai.
-                sx_lo = sel_x0. sx_hi = sel_x1.
-                ganai sel_x0 > sel_x1 gi sx_lo = sel_x1. sx_hi = sel_x0. fanmo ganai.
+                sx_lo = sx0. sx_hi = sx1.
+                ganai sx0 > sx1 gi sx_lo = sx1. sx_hi = sx0. fanmo ganai.
                 .graphics .container .draw .quad .r(bx + 12.0 + sx_lo, by + 8.0, sx_hi - sx_lo, 28.0, 0.20, 0.52, 0.90, 0.30, 3.0, cprog, vbo, sw, sh, quad).
             fanmo ganai.
             .graphics .draw .sprite(tquad, 0, bx, by, bw, bh, 0.0, 0.0, 1.0, 1.0).
