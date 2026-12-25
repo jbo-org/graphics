@@ -2,12 +2,26 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Button",
   "type": "object",
-  "required": ["x", "y", "w", "h", "background", "text"],
+  "required": ["position", "size", "background", "text"],
   "properties": {
-    "x": { "type": "number" },
-    "y": { "type": "number" },
-    "w": { "type": "number" },
-    "h": { "type": "number" },
+    "position": {
+      "type": "object",
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number", "description": "UI sorting layer" }
+      }
+    },
+    "size": {
+      "type": "object",
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
     "radius": { "type": "number", "default": 16.0 },
     "background": {
       "type": "array",
