@@ -180,13 +180,13 @@ ganai ready gi
                                 dirty = 1.
                             fanmo ganai.
                             ganai ctrl == 1 & key == 86 gi
-                                cb = glfwGetClipboardString(win).
-                                ganai cb != null gi
-                                    ci = 0.
-                                    cabna ci < 254 & ffi_read_u8(cb, ci) != 0 & tlen < 254 gasnu
-                                        ffi_write_u8(ti, tlen, ffi_read_u8(cb, ci)).
+                                cbp = glfwGetClipboardString(win).
+                                ganai cbp != null gi
+                                    cidx = 0.
+                                    cabna cidx < 254 & ffi_read_u8(cbp, cidx) != 0 & tlen < 254 gasnu
+                                        ffi_write_u8(ti, tlen, ffi_read_u8(cbp, cidx)).
                                         tlen = tlen + 1.
-                                        ci = ci + 1.
+                                        cidx = cidx + 1.
                                     fanmo cabna.
                                     ffi_write_u8(ti, tlen, 0).
                                     ffi_write_i32(ti, 256, tlen).
