@@ -65,6 +65,21 @@ ganai ready gi
                         cp = ffi_read_i32(ev, 4).
                         tlen = ffi_read_i32(ti, 256).
                         ganai cp >= 32 & cp < 127 & tlen < 254 gi
+                            s0 = ffi_read_i32(ti, 268).
+                            s1 = ffi_read_i32(ti, 272).
+                            ganai s0 != s1 gi
+                                lo = s0. hi = s1.
+                                ganai s0 > s1 gi lo = s1. hi = s0. fanmo ganai.
+                                di = lo.
+                                dj = hi.
+                                cabna dj <= tlen gasnu
+                                    ffi_write_u8(ti, di, ffi_read_u8(ti, dj)).
+                                    di = di + 1. dj = dj + 1.
+                                fanmo cabna.
+                                tlen = tlen - (hi - lo).
+                                ffi_write_i32(ti, 256, tlen).
+                                ffi_write_i32(ti, 260, lo).
+                            fanmo ganai.
                             ffi_write_u8(ti, tlen, cp).
                             ffi_write_u8(ti, tlen + 1, 0).
                             ffi_write_i32(ti, 256, tlen + 1).
@@ -84,18 +99,37 @@ ganai ready gi
                             tlen = ffi_read_i32(ti, 256).
                             cur = ffi_read_i32(ti, 260).
 
-                            # Backspace (259)
-                            ganai key == 259 & tlen > 0 & cur > 0 gi
-                                i = cur - 1.
-                                cabna i < tlen gasnu
-                                    ffi_write_u8(ti, i, ffi_read_u8(ti, i + 1)).
-                                    i = i + 1.
-                                fanmo cabna.
-                                ffi_write_i32(ti, 256, tlen - 1).
-                                ffi_write_i32(ti, 260, cur - 1).
-                                ffi_write_i32(ti, 268, cur - 1).
-                                ffi_write_i32(ti, 272, cur - 1).
-                                dirty = 1.
+                            # Backspace (259) or Delete (261)
+                            ganai key == 259 | key == 261 gi
+                                s0 = ffi_read_i32(ti, 268).
+                                s1 = ffi_read_i32(ti, 272).
+                                ganai s0 != s1 gi
+                                    lo = s0. hi = s1.
+                                    ganai s0 > s1 gi lo = s1. hi = s0. fanmo ganai.
+                                    di = lo.
+                                    dj = hi.
+                                    cabna dj <= tlen gasnu
+                                        ffi_write_u8(ti, di, ffi_read_u8(ti, dj)).
+                                        di = di + 1. dj = dj + 1.
+                                    fanmo cabna.
+                                    ntlen = tlen - (hi - lo).
+                                    ffi_write_i32(ti, 256, ntlen).
+                                    ffi_write_i32(ti, 260, lo).
+                                    ffi_write_i32(ti, 268, lo).
+                                    ffi_write_i32(ti, 272, lo).
+                                    dirty = 1.
+                                vau ganai key == 259 & tlen > 0 & cur > 0 gi
+                                    i = cur - 1.
+                                    cabna i < tlen gasnu
+                                        ffi_write_u8(ti, i, ffi_read_u8(ti, i + 1)).
+                                        i = i + 1.
+                                    fanmo cabna.
+                                    ffi_write_i32(ti, 256, tlen - 1).
+                                    ffi_write_i32(ti, 260, cur - 1).
+                                    ffi_write_i32(ti, 268, cur - 1).
+                                    ffi_write_i32(ti, 272, cur - 1).
+                                    dirty = 1.
+                                fanmo ganai. fanmo ganai.
                             fanmo ganai.
 
                             # Left (263) / Right (262) / Home (268) / End (269)
