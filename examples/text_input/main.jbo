@@ -35,6 +35,8 @@ ganai ready gi
 
         dirty = 1.
         cursor_x = 0.0.
+        sel_x0 = 0.0.
+        sel_x1 = 0.0.
         tick = 0.
         prev_keys = ffi_alloc(128).
         ki = 0.
@@ -265,7 +267,16 @@ ganai ready gi
             s0 = ffi_read_i32(ti, 268).
             s1 = ffi_read_i32(ti, 272).
             ganai s0 != s1 gi
-                .graphics .container .draw .quad .r(bx + 12.0, by + 8.0, cursor_x, 28.0, 0.20, 0.52, 0.90, 0.30, 3.0, cprog, vbo, sw, sh, quad).
+                tlen = ffi_read_i32(ti, 256).
+                sel_x0 = 0.0.
+                sel_x1 = cursor_x.
+                ganai tlen > 0 gi
+                    sel_x0 = cursor_x * (s0 * 1.0 / tlen).
+                    sel_x1 = cursor_x * (s1 * 1.0 / tlen).
+                fanmo ganai.
+                sx_lo = sel_x0. sx_hi = sel_x1.
+                ganai sel_x0 > sel_x1 gi sx_lo = sel_x1. sx_hi = sel_x0. fanmo ganai.
+                .graphics .container .draw .quad .r(bx + 12.0 + sx_lo, by + 8.0, sx_hi - sx_lo, 28.0, 0.20, 0.52, 0.90, 0.30, 3.0, cprog, vbo, sw, sh, quad).
             fanmo ganai.
             .graphics .draw .sprite(tquad, 0, bx, by, bw, bh, 0.0, 0.0, 1.0, 1.0).
             glBindBuffer(34962, tvbo).
