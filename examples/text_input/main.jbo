@@ -33,6 +33,7 @@ ganai ready gi
         tex = .graphics .texture .create(tw, th, cairo_image_surface_get_data(surf)).
 
         dirty = 1.
+        cursor_x = 0.0.
         cabna glfwWindowShouldClose(win) == 0 gasnu
             .resize .viewport(win, width, height).
             sw = ffi_read_i32(width, 0) * 1.0.
@@ -83,9 +84,12 @@ ganai ready gi
                 cairo_surface_destroy(surf).
                 surf = cairo_image_surface_create(0, tw, th).
                 cr = cairo_create(surf).
+                cursor_x = 0.0.
                 tlen = ffi_read_i32(ti, 256).
                 ganai tlen > 0 gi
                     run = .graphics .font .layout(cr, "Sans 18", ti, tw).
+                    pango_layout_get_pixel_size(run, width, height).
+                    cursor_x = ffi_read_i32(width, 0) * 1.0.
                     cairo_set_source_rgba(cr, 0.1, 0.1, 0.12, 1.0).
                     .graphics .font .draw(cr, run, 12.0, 10.0).
                 fanmo ganai.
@@ -103,6 +107,13 @@ ganai ready gi
             glBindBuffer(34962, tvbo).
             glBufferData(34962, 96, tquad, 35048).
             .graphics .draw .flush(tprog, tvbo, tex, sw, sh, 1).
+
+            ganai ffi_read_i32(ti, 264) == 1 gi
+                blink = .graphics .time .now() * 2.0.
+                ganai (blink - (blink / 2.0) * 2.0) < 1.0 gi
+                    .graphics .container .draw .quad .r(bx + 12.0 + cursor_x, by + 9.0, 2.0, 26.0, 0.1, 0.1, 0.12, 1.0, 0.0, cprog, vbo, sw, sh, quad).
+                fanmo ganai.
+            fanmo ganai.
 
             glfwSetWindowShouldClose(win, glfwGetKey(win, 256)).
             .present(win).
