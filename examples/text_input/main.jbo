@@ -182,18 +182,17 @@ ganai ready gi
                             ganai ctrl == 1 & key == 86 gi
                                 clip = glfwGetClipboardString(win).
                                 ganai clip != null gi
-                                    cbuf = ffi_alloc(256).
-                                    ffi_write_str(cbuf, 0, clip).
                                     ci = 0.
-                                    cabna ci < 254 & ffi_read_u8(cbuf, ci) != 0 & tlen < 254 gasnu
-                                        ffi_write_u8(ti, tlen, ffi_read_u8(cbuf, ci)).
+                                    cabna ci < 254 & ffi_read_u8(clip, ci) != 0 & tlen < 254 gasnu
+                                        ffi_write_u8(ti, tlen, ffi_read_u8(clip, ci)).
                                         tlen = tlen + 1.
                                         ci = ci + 1.
                                     fanmo cabna.
                                     ffi_write_u8(ti, tlen, 0).
                                     ffi_write_i32(ti, 256, tlen).
                                     ffi_write_i32(ti, 260, tlen).
-                                    ffi_free(cbuf).
+                                    ffi_write_i32(ti, 268, tlen).
+                                    ffi_write_i32(ti, 272, tlen).
                                     dirty = 1.
                                 fanmo ganai.
                             fanmo ganai.
