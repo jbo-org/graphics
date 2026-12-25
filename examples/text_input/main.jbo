@@ -35,6 +35,7 @@ ganai ready gi
 
         dirty = 1.
         cursor_x = 0.0.
+        sx0 = 0.0. sx1 = 0.0. sx_lo = 0.0. sx_hi = 0.0.
         tick = 0.
         prev_keys = ffi_alloc(128).
         ki = 0.
