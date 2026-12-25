@@ -1,0 +1,124 @@
+# Interactive single-line text input demo.
+sarcu_girzu github.com/jbo-org/graphics.
+sarcu_girzu github.com/jbo-org/graphics assets.
+pilno .graphics .window.
+pilno .graphics .input.
+
+ready = glfwInit().
+ganai ready gi
+    win = .open .es(560, 200, "Text Line Input").
+    ganai win != null gi
+        glfwMakeContextCurrent(win).
+        glfwSwapInterval(1).
+        glEnable(3042).
+        glBlendFunc(770, 771).
+        input_listen(win).
+
+        cprog = .graphics .container .program().
+        tprog = .graphics .draw .surface().
+        vbo = .graphics .buffer .create().
+        tvbo = .graphics .buffer .create().
+        quad = ffi_alloc(48).
+        tquad = ffi_alloc(96).
+        width = ffi_alloc(4).
+        height = ffi_alloc(4).
+        ev = ffi_alloc(32).
+        mx = ffi_alloc(8).
+        my = ffi_alloc(8).
+
+        ti = .graphics .text_input .create().
+        tw = 420. th = 44.
+        surf = cairo_image_surface_create(0, tw, th).
+        cr = cairo_create(surf).
+        tex = .graphics .texture .create(tw, th, cairo_image_surface_get_data(surf)).
+
+        dirty = 1.
+        cabna glfwWindowShouldClose(win) == 0 gasnu
+            .resize .viewport(win, width, height).
+            sw = ffi_read_i32(width, 0) * 1.0.
+            sh = ffi_read_i32(height, 0) * 1.0.
+
+            bx = 70.0. by = 78.0. bw = 420.0. bh = 44.0.
+            ganai glfwGetMouseButton(win, 0) == 1 gi
+                glfwGetCursorPos(win, mx, my).
+                cx = ffi_read_f64(mx, 0).
+                cy = ffi_read_f64(my, 0).
+                inside = cx >= bx & cx <= (bx + bw) & cy >= by & cy <= (by + bh).
+                .graphics .text_input .set .focus(ti, inside).
+            fanmo ganai.
+
+            cabna input_next(ev) == 1 gasnu
+                etype = ffi_read_i32(ev, 0).
+                focused = ffi_read_i32(ti, 264).
+                ganai focused == 1 gi
+                    # Type 2 = Unicode code point
+                    ganai etype == 2 gi
+                        cp = ffi_read_i32(ev, 4).
+                        tlen = ffi_read_i32(ti, 256).
+                        ganai cp >= 32 & cp < 127 & tlen < 254 gi
+                            ffi_write_u8(ti, tlen, cp).
+                            ffi_write_u8(ti, tlen + 1, 0).
+                            ffi_write_i32(ti, 256, tlen + 1).
+                            dirty = 1.
+                        fanmo ganai.
+                    fanmo ganai.
+                    # Type 1 = key event (key 259 = Backspace, action 1 or 2 = press/repeat)
+                    ganai etype == 1 gi
+                        key = ffi_read_i32(ev, 4).
+                        act = ffi_read_i32(ev, 8).
+                        ganai key == 259 & (act == 1 | act == 2) gi
+                            tlen = ffi_read_i32(ti, 256).
+                            ganai tlen > 0 gi
+                                ffi_write_u8(ti, tlen - 1, 0).
+                                ffi_write_i32(ti, 256, tlen - 1).
+                                dirty = 1.
+                            fanmo ganai.
+                        fanmo ganai.
+                    fanmo ganai.
+                fanmo ganai.
+            fanmo cabna.
+
+            ganai dirty == 1 gi
+                cairo_set_operator(cr, 0).
+                cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.0).
+                cairo_paint(cr).
+                cairo_set_operator(cr, 2).
+                tlen = ffi_read_i32(ti, 256).
+                ganai tlen > 0 gi
+                    run = .graphics .font .layout(cr, "Sans 18", ti, tw).
+                    cairo_set_source_rgba(cr, 0.1, 0.1, 0.12, 1.0).
+                    .graphics .font .draw(cr, run, 12.0, 10.0).
+                fanmo ganai.
+                cairo_surface_flush(surf).
+                glBindTexture(3553, tex).
+                glTexSubImage2D(3553, 0, 0, 0, tw, th, 6408, 5121, cairo_image_surface_get_data(surf)).
+                dirty = 0.
+            fanmo ganai.
+
+            glClearColor(0.92, 0.93, 0.95, 1.0).
+            glClear(16384).
+
+            .graphics .text_input .draw .box(ti, bx, by, bw, bh, cprog, vbo, sw, sh, quad).
+            .graphics .draw .sprite(tquad, 0, bx, by, bw, bh, 0.0, 0.0, 1.0, 1.0).
+            glBindBuffer(34962, tvbo).
+            glBufferData(34962, 96, tquad, 35048).
+            .graphics .draw .flush(tprog, tvbo, tex, sw, sh, 1).
+
+            glfwSetWindowShouldClose(win, glfwGetKey(win, 256)).
+            .present(win).
+        fanmo cabna.
+
+        .graphics .text_input .free(ti).
+        cairo_destroy(cr).
+        cairo_surface_destroy(surf).
+        ffi_free(ev).
+        ffi_free(quad).
+        ffi_free(tquad).
+        ffi_free(width).
+        ffi_free(height).
+        ffi_free(mx).
+        ffi_free(my).
+        glfwDestroyWindow(win).
+    fanmo ganai.
+    glfwTerminate().
+fanmo ganai.

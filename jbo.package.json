@@ -22,7 +22,8 @@
         "jbo/camera.jbo",
         "jbo/mesh.jbo",
         "jbo/scene.jbo",
-        "jbo/container.jbo"
+        "jbo/container.jbo",
+        "jbo/text_input.jbo"
       ],
       "c_libs": [
         "glfw",

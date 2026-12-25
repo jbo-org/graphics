@@ -1,0 +1,41 @@
+# Single-line text input state and box renderer.
+
+girzu .graphics .text_input.
+
+# State layout (272 bytes):
+#   0..255: null-terminated text buffer (max 255 bytes)
+#   256: len (i32)
+#   260: cursor (i32)
+#   264: focused (i32)
+
+fancu .create() ptr gasnu
+    ti = ffi_alloc(272).
+    ffi_write_u8(ti, 0, 0).
+    ffi_write_i32(ti, 256, 0).
+    ffi_write_i32(ti, 260, 0).
+    ffi_write_i32(ti, 264, 1).
+    xruti ti.
+fanmo fancu.
+
+fancu .free(ti) noda gasnu
+    ffi_free(ti).
+fanmo fancu.
+
+fancu .set .focus(ti, f) noda gasnu
+    ffi_write_i32(ti, 264, f).
+fanmo fancu.
+
+fancu .clear(ti) noda gasnu
+    ffi_write_u8(ti, 0, 0).
+    ffi_write_i32(ti, 256, 0).
+    ffi_write_i32(ti, 260, 0).
+fanmo fancu.
+
+fancu .draw .box(ti, x, y, w, h, cprog, vbo, sw, sh, quad) noda gasnu
+    f = ffi_read_i32(ti, 264).
+    br = 0.45 + f * (-0.27).
+    bg = 0.48 + f * 0.04.
+    bb = 0.54 + f * 0.36.
+    .graphics .container .draw .quad .r(x - 2.0, y - 2.0, w + 4.0, h + 4.0, br, bg, bb, 1.0, 8.0, cprog, vbo, sw, sh, quad).
+    .graphics .container .draw .quad .r(x, y, w, h, 1.0, 1.0, 1.0, 1.0, 6.0, cprog, vbo, sw, sh, quad).
+fanmo fancu.
