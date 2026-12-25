@@ -91,7 +91,7 @@ ganai ready gi
                 fanmo ganai.
                 cairo_surface_flush(surf).
                 glBindTexture(3553, tex).
-                glTexSubImage2D(3553, 0, 0, 0, tw, th, 6408, 5121, cairo_image_surface_get_data(surf)).
+                glTexImage2D(3553, 0, 6408, tw, th, 0, 6408, 5121, cairo_image_surface_get_data(surf)).
                 dirty = 0.
             fanmo ganai.
 
