@@ -95,12 +95,12 @@ ganai ready gi
             glBufferData(34962, 96, tquad, 35048).
             .graphics .draw .flush(tprog, tvbo, tex1, sw, sh, 1).
 
-            # Button 2: sharp + left-aligned
+            # Button 2: sharp + centered
             .graphics .container .draw .quad .r(bx, by2, bw, bh, r2, g2, b2, 1.0, 0.0, cprog, vbo, sw, sh, quad).
-            .graphics .draw .sprite(tquad, 0, bx + 16.0, by2 + (bh - th) * 0.5, tw * 1.0, th * 1.0, 0.0, 0.0, 1.0, 1.0).
+            .graphics .draw .sprite(tquad, 0, bx + (bw - tw) * 0.5, by2 + (bh - th) * 0.5, tw * 1.0, th * 1.0, 0.0, 0.0, 1.0, 1.0).
             glBindBuffer(34962, tvbo).
             glBufferData(34962, 96, tquad, 35048).
-            .graphics .draw .flush(tprog, tvbo, tex2, sw, sh, 1).
+            .graphics .draw .flush(tprog, tvbo, tex1, sw, sh, 1).
 
             glfwSetWindowShouldClose(win, glfwGetKey(win, 256)).
             .present(win).
