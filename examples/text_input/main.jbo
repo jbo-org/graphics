@@ -71,16 +71,93 @@ ganai ready gi
                             dirty = 1.
                         fanmo ganai.
                     fanmo ganai.
-                    # Type 1 = key event (key 259 = Backspace, action 1 or 2 = press/repeat)
+                    # Type 1 = key event (press=1, repeat=2)
                     ganai etype == 1 gi
                         key = ffi_read_i32(ev, 4).
                         act = ffi_read_i32(ev, 8).
-                        ganai key == 259 & (act == 1 | act == 2) gi
+                        ganai act == 1 | act == 2 gi
+                            ctrl = (glfwGetKey(win, 341) == 1) | (glfwGetKey(win, 345) == 1).
+                            shft = (glfwGetKey(win, 340) == 1) | (glfwGetKey(win, 344) == 1).
                             tlen = ffi_read_i32(ti, 256).
-                            ganai tlen > 0 gi
-                                ffi_write_u8(ti, tlen - 1, 0).
+                            cur = ffi_read_i32(ti, 260).
+
+                            # Backspace (259)
+                            ganai key == 259 & tlen > 0 & cur > 0 gi
+                                i = cur - 1.
+                                cabna i < tlen gasnu
+                                    ffi_write_u8(ti, i, ffi_read_u8(ti, i + 1)).
+                                    i = i + 1.
+                                fanmo cabna.
                                 ffi_write_i32(ti, 256, tlen - 1).
+                                ffi_write_i32(ti, 260, cur - 1).
+                                ffi_write_i32(ti, 268, cur - 1).
+                                ffi_write_i32(ti, 272, cur - 1).
                                 dirty = 1.
+                            fanmo ganai.
+
+                            # Left (263) / Right (262) / Home (268) / End (269)
+                            ganai key == 263 & cur > 0 gi
+                                ncur = cur - 1.
+                                ganai ctrl == 1 gi
+                                    cabna ncur > 0 & ffi_read_u8(ti, ncur - 1) != 32 gasnu ncur = ncur - 1. fanmo cabna.
+                                fanmo ganai.
+                                ffi_write_i32(ti, 260, ncur).
+                                ganai shft == 1 gi ffi_write_i32(ti, 272, ncur). vau ffi_write_i32(ti, 268, ncur). ffi_write_i32(ti, 272, ncur). fanmo ganai.
+                            fanmo ganai.
+                            ganai key == 262 & cur < tlen gi
+                                ncur = cur + 1.
+                                ganai ctrl == 1 gi
+                                    cabna ncur < tlen & ffi_read_u8(ti, ncur) != 32 gasnu ncur = ncur + 1. fanmo cabna.
+                                fanmo ganai.
+                                ffi_write_i32(ti, 260, ncur).
+                                ganai shft == 1 gi ffi_write_i32(ti, 272, ncur). vau ffi_write_i32(ti, 268, ncur). ffi_write_i32(ti, 272, ncur). fanmo ganai.
+                            fanmo ganai.
+                            ganai key == 268 gi
+                                ffi_write_i32(ti, 260, 0).
+                                ganai shft == 1 gi ffi_write_i32(ti, 272, 0). vau ffi_write_i32(ti, 268, 0). ffi_write_i32(ti, 272, 0). fanmo ganai.
+                            fanmo ganai.
+                            ganai key == 269 gi
+                                ffi_write_i32(ti, 260, tlen).
+                                ganai shft == 1 gi ffi_write_i32(ti, 272, tlen). vau ffi_write_i32(ti, 268, tlen). ffi_write_i32(ti, 272, tlen). fanmo ganai.
+                            fanmo ganai.
+
+                            # Insert (260) toggle
+                            ganai key == 260 & act == 1 gi
+                                im = ffi_read_i32(ti, 276).
+                                ffi_write_i32(ti, 276, 1 - im).
+                            fanmo ganai.
+
+                            # Ctrl+A (65), Ctrl+C (67), Ctrl+X (88), Ctrl+V (86)
+                            ganai ctrl == 1 & key == 65 gi
+                                ffi_write_i32(ti, 268, 0).
+                                ffi_write_i32(ti, 272, tlen).
+                                ffi_write_i32(ti, 260, tlen).
+                            fanmo ganai.
+                            ganai ctrl == 1 & key == 67 gi
+                                glfwSetClipboardString(win, ti).
+                            fanmo ganai.
+                            ganai ctrl == 1 & key == 88 gi
+                                glfwSetClipboardString(win, ti).
+                                .graphics .text_input .clear(ti).
+                                dirty = 1.
+                            fanmo ganai.
+                            ganai ctrl == 1 & key == 86 gi
+                                clip = glfwGetClipboardString(win).
+                                ganai clip != null gi
+                                    cbuf = ffi_alloc(256).
+                                    ffi_write_str(cbuf, 0, clip).
+                                    ci = 0.
+                                    cabna ci < 254 & ffi_read_u8(cbuf, ci) != 0 & tlen < 254 gasnu
+                                        ffi_write_u8(ti, tlen, ffi_read_u8(cbuf, ci)).
+                                        tlen = tlen + 1.
+                                        ci = ci + 1.
+                                    fanmo cabna.
+                                    ffi_write_u8(ti, tlen, 0).
+                                    ffi_write_i32(ti, 256, tlen).
+                                    ffi_write_i32(ti, 260, tlen).
+                                    ffi_free(cbuf).
+                                    dirty = 1.
+                                fanmo ganai.
                             fanmo ganai.
                         fanmo ganai.
                     fanmo ganai.
