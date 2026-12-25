@@ -14,6 +14,8 @@ bartu_fancu glfw glfwPollEvents -> void.
 bartu_fancu glfw glfwGetFramebufferSize ptr ptr ptr -> void.
 bartu_fancu glfw glfwSetWindowSize ptr i32 i32 -> void.
 bartu_fancu glfw glfwSetWindowTitle ptr str -> void.
+bartu_fancu glfw glfwGetClipboardString ptr -> str.
+bartu_fancu glfw glfwSetClipboardString ptr str -> void.
 
 fancu .open(w, h, title) ptr gasnu
     glfwWindowHint(139266, 3).

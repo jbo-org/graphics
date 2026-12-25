@@ -2,18 +2,24 @@
 
 girzu .graphics .text_input.
 
-# State layout (272 bytes):
+# State layout (288 bytes):
 #   0..255: null-terminated text buffer (max 255 bytes)
 #   256: len (i32)
 #   260: cursor (i32)
 #   264: focused (i32)
+#   268: sel_start (i32)
+#   272: sel_end (i32)
+#   276: insert_mode (i32: 0=insert, 1=overwrite)
 
 fancu .create() ptr gasnu
-    ti = ffi_alloc(272).
+    ti = ffi_alloc(288).
     ffi_write_u8(ti, 0, 0).
     ffi_write_i32(ti, 256, 0).
     ffi_write_i32(ti, 260, 0).
     ffi_write_i32(ti, 264, 1).
+    ffi_write_i32(ti, 268, 0).
+    ffi_write_i32(ti, 272, 0).
+    ffi_write_i32(ti, 276, 0).
     xruti ti.
 fanmo fancu.
 
