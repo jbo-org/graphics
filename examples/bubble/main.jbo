@@ -90,7 +90,6 @@ ganai ready gi
 
             glfwSetWindowShouldClose(win, glfwGetKey(win, 256)).
             .present(win).
-            .graphics .time .limit(t0, 30.0).
         fanmo cabna.
 
         cairo_destroy(cr).
