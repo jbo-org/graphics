@@ -22,6 +22,19 @@
         "z": { "type": "number" }
       }
     },
+    "border_styles": {
+      "type": "object",
+      "description": "Extensible string-keyed table of vector border styles (defaults: none, solid, dotted, dashed, double)",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "pattern": { "type": "array", "items": { "type": "number" } },
+          "cap": { "type": "string", "enum": ["butt", "round", "square"], "default": "butt" },
+          "join": { "type": "string", "enum": ["miter", "round", "bevel"], "default": "miter" },
+          "double": { "type": "boolean", "default": false }
+        }
+      }
+    },
     "geometry": {
       "type": "array",
       "minItems": 1,
@@ -41,6 +54,14 @@
             "type": "object",
             "required": ["color"],
             "properties": {
+              "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$" }
+            }
+          },
+          "border": {
+            "type": "object",
+            "properties": {
+              "style": { "type": "string", "default": "solid" },
+              "width": { "type": "number", "default": 0.0 },
               "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$" }
             }
           }
